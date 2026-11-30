@@ -155,11 +155,17 @@
     </url>
 
     <!-- =================================================== -->
-    <!-- Technical Blog Articles & Regulatory Guides (22 Articles) -->
+    <!-- Technical Blog Articles & Regulatory Guides (23 Articles) -->
     <!-- =================================================== -->
     <url>
+        <loc>https://jouleassetvaluers.com/uncleared-cargo-survey-disposal-certification-chennai.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://jouleassetvaluers.com/empty-container-inspection-services-chennai.html</loc>
-        <lastmod>2026-11-28</lastmod>
+        <lastmod>2026-11-30</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
