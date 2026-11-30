@@ -288,6 +288,86 @@
       ]
     }
     </script>
+
+    <style>
+        .blog-faq-icon-pill {
+            width: 32px !important;
+            height: 32px !important;
+            border-radius: 50% !important;
+            background: rgba(250, 204, 21, 0.12) !important;
+            border: 1px solid rgba(255, 255, 255, 0.15) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 0.85rem !important;
+            color: #facc15 !important;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            flex-shrink: 0 !important;
+        }
+        .faq-item.active .blog-faq-btn .blog-faq-icon-pill i,
+        .faq-item.active .faq-question .blog-faq-icon-pill i,
+        .blog-faq-card.active .blog-faq-btn .blog-faq-icon-pill i {
+            transform: rotate(180deg) !important;
+            background: #facc15 !important;
+            color: #0a192f !important;
+            border-color: #facc15 !important;
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.45) !important;
+        }
+        .step-num-circle, div.step-num-circle, .step-num {
+            width: 36px !important;
+            height: 36px !important;
+            min-width: 36px !important;
+            min-height: 36px !important;
+            border-radius: 50% !important;
+            background: #FFC914 !important;
+            background-color: #FFC914 !important;
+            color: #000000 !important;
+            -webkit-text-fill-color: #000000 !important;
+            font-weight: 800 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex-shrink: 0 !important;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+            font-size: 1.05rem !important;
+            line-height: 1 !important;
+        }
+        .step-num-circle span, .step-num span, div.step-num-circle span {
+            color: #000000 !important;
+            -webkit-text-fill-color: #000000 !important;
+            font-weight: 800 !important;
+            line-height: 1 !important;
+            font-size: 1.05rem !important;
+        }
+        .valuation-table-wrapper {
+            overflow-x: auto;
+            margin: 24px 0;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .valuation-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.94rem;
+            text-align: left;
+        }
+        .valuation-table th {
+            background: rgba(250, 204, 21, 0.15);
+            color: #facc15;
+            padding: 14px 18px;
+            font-weight: 700;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .valuation-table td {
+            padding: 12px 18px;
+            color: #cbd5e1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(13, 30, 54, 0.4);
+        }
+        .valuation-table tr:hover td {
+            background: rgba(13, 30, 54, 0.7);
+        }
+    </style>
 </head>
 <body>
     <!-- Google Tag Manager (noscript) -->
@@ -295,46 +375,29 @@
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
 
-    <!-- Header Navigation -->
-    <header class="site-header">
-        <div class="top-bar">
-            <div class="container top-bar-inner">
-                <div class="top-contact">
-                    <a href="tel:+916374191927" class="top-contact-item"><i class="fa-solid fa-phone"></i> +91 6374191927</a>
-                    <a href="mailto:info@jouleassetvaluers.com" class="top-contact-item"><i class="fa-solid fa-envelope"></i> info@jouleassetvaluers.com</a>
-                </div>
-                <div class="top-social">
-                    <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="top-social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="https://www.youtube.com" target="_blank" rel="noopener" class="top-social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                </div>
+    <!-- Main Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <img src="logo.png" alt="Joule Asset Valuers - Registered Chartered Engineers & Plant Machinery Valuers in Chennai, India" title="Joule Asset Valuers | Chartered Engineer & Industrial Valuation Services" width="240" height="80" style="height: 88px; width: auto; max-height: 92px; display: block;" loading="eager" fetchpriority="high" decoding="async">
+            </a>
+            
+            <div class="mobile-nav-actions">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
             </div>
+            
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link ">Home</a></li>
+                <li><a href="about.html" class="nav-link ">About Us</a></li>
+                <li><a href="services.html" class="nav-link ">Services</a></li>
+                <li><a href="blog.html" class="nav-link active">Blog</a></li>
+                <li><a href="contact.html" class="nav-link ">Contact Us</a></li>
+                <li class="nav-cta"><a href="contact.html" class="btn btn-accent">Request a Consultation <i class="fa-solid fa-arrow-right"></i></a></li>
+            </ul>
         </div>
-
-        <nav class="main-nav" aria-label="Main Navigation">
-            <div class="container nav-inner">
-                <a href="/" class="brand-logo" aria-label="Joule Asset Valuers Home">
-                    <img src="logo.png" alt="Joule Asset Valuers Logo" width="160" height="48">
-                </a>
-                
-                <ul class="nav-menu" id="navMenu">
-                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
-                    <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
-                    <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
-                    <li class="nav-item"><a href="blog.html" class="nav-link active">Blog</a></li>
-                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact Us</a></li>
-                </ul>
-
-                <div class="nav-actions">
-                    <a href="contact.html" class="btn btn-primary nav-btn">Get a Quote</a>
-                    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
-                </div>
-            </div>
-        </nav>
-    </header>
+    </nav>
 
     <!-- Main Section with Responsive Sidebar Grid -->
     <section class="section">
@@ -636,49 +699,49 @@
                             </p>
                             <div style="display: flex; flex-direction: column; gap: 14px; margin: 24px 0;">
                                 <div style="display: flex; gap: 16px; align-items: flex-start; background: rgba(255, 255, 255, 0.02); padding: 16px 20px; border-radius: 8px; border-left: 3px solid #facc15;">
-                                    <div style="background: #facc15; color: #0a192f; font-weight: 700; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+                                    <div class="step-num-circle step-num" style="background: #FFC914 !important; background-color: #FFC914 !important; color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800; width: 36px; height: 36px; min-width: 36px; min-height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.35);"><span style="color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800; font-size: 1.05rem; line-height: 1;">1</span></div>
                                     <div>
                                         <strong style="color: #ffffff; font-size: 1.05rem;">Initial Requirement Assessment:</strong>
                                         <p style="margin: 4px 0 0; font-size: 0.92rem;">Reviewing cargo nature, location, appointing party's mandate, and required certificate or report format.</p>
                                     </div>
                                 </div>
                                 <div style="display: flex; gap: 16px; align-items: flex-start; background: rgba(255, 255, 255, 0.02); padding: 16px 20px; border-radius: 8px; border-left: 3px solid #facc15;">
-                                    <div style="background: #facc15; color: #0a192f; font-weight: 700; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+                                    <div class="step-num-circle step-num" style="background: #FFC914 !important; background-color: #FFC914 !important; color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800; width: 36px; height: 36px; min-width: 36px; min-height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.35);"><span style="color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800; font-size: 1.05rem; line-height: 1;">2</span></div>
                                     <div>
                                         <strong style="color: #ffffff; font-size: 1.05rem;">Document Collection:</strong>
                                         <p style="margin: 4px 0 0; font-size: 0.92rem;">Gathering available Bills of Lading, invoices, packing lists, container manifests, and prior customs correspondence.</p>
                                     </div>
                                 </div>
                                 <div style="display: flex; gap: 16px; align-items: flex-start; background: rgba(255, 255, 255, 0.02); padding: 16px 20px; border-radius: 8px; border-left: 3px solid #facc15;">
-                                    <div style="background: #facc15; color: #0a192f; font-weight: 700; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+                                    <div class="step-num-circle step-num" style="background: #FFC914 !important; background-color: #FFC914 !important; color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800; width: 36px; height: 36px; min-width: 36px; min-height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.35);"><span style="color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800; font-size: 1.05rem; line-height: 1;">3</span></div>
                                     <div>
                                         <strong style="color: #ffffff; font-size: 1.05rem;">Physical Cargo Inspection:</strong>
                                         <p style="margin: 4px 0 0; font-size: 0.92rem;">Conducting on-site examination at Chennai Port, Ennore, Kattupalli, or CFS facilities under valid safety and entry permits.</p>
                                     </div>
                                 </div>
                                 <div style="display: flex; gap: 16px; align-items: flex-start; background: rgba(255, 255, 255, 0.02); padding: 16px 20px; border-radius: 8px; border-left: 3px solid #facc15;">
-                                    <div style="background: #facc15; color: #0a192f; font-weight: 700; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">4</div>
+                                    <div class="step-num-circle step-num" style="background: #FFC914 !important; background-color: #FFC914 !important; color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800; width: 36px; height: 36px; min-width: 36px; min-height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.35);"><span style="color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800; font-size: 1.05rem; line-height: 1;">4</span></div>
                                     <div>
                                         <strong style="color: #ffffff; font-size: 1.05rem;">Condition &amp; Integrity Assessment:</strong>
                                         <p style="margin: 4px 0 0; font-size: 0.92rem;">Documenting visible deterioration, moisture ingress, chemical degradation, or residual mechanical utility.</p>
                                     </div>
                                 </div>
                                 <div style="display: flex; gap: 16px; align-items: flex-start; background: rgba(255, 255, 255, 0.02); padding: 16px 20px; border-radius: 8px; border-left: 3px solid #facc15;">
-                                    <div style="background: #facc15; color: #0a192f; font-weight: 700; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">5</div>
+                                    <div class="step-num-circle step-num" style="background: #FFC914 !important; background-color: #FFC914 !important; color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800; width: 36px; height: 36px; min-width: 36px; min-height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.35);"><span style="color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800; font-size: 1.05rem; line-height: 1;">5</span></div>
                                     <div>
                                         <strong style="color: #ffffff; font-size: 1.05rem;">Photographic Documentation:</strong>
                                         <p style="margin: 4px 0 0; font-size: 0.92rem;">Capturing timestamped evidence of container conditions, seals, packages, damage points, and storage environment.</p>
                                     </div>
                                 </div>
                                 <div style="display: flex; gap: 16px; align-items: flex-start; background: rgba(255, 255, 255, 0.02); padding: 16px 20px; border-radius: 8px; border-left: 3px solid #facc15;">
-                                    <div style="background: #facc15; color: #0a192f; font-weight: 700; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">6</div>
+                                    <div class="step-num-circle step-num" style="background: #FFC914 !important; background-color: #FFC914 !important; color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800; width: 36px; height: 36px; min-width: 36px; min-height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.35);"><span style="color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800; font-size: 1.05rem; line-height: 1;">6</span></div>
                                     <div>
                                         <strong style="color: #ffffff; font-size: 1.05rem;">Report or Certificate Preparation:</strong>
                                         <p style="margin: 4px 0 0; font-size: 0.92rem;">Compiling findings into a comprehensive Survey Report or UCC Disposal Certificate signed by certified Chartered Engineers.</p>
                                     </div>
                                 </div>
                                 <div style="display: flex; gap: 16px; align-items: flex-start; background: rgba(255, 255, 255, 0.02); padding: 16px 20px; border-radius: 8px; border-left: 3px solid #facc15;">
-                                    <div style="background: #facc15; color: #0a192f; font-weight: 700; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">7</div>
+                                    <div class="step-num-circle step-num" style="background: #FFC914 !important; background-color: #FFC914 !important; color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800; width: 36px; height: 36px; min-width: 36px; min-height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.35);"><span style="color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 800; font-size: 1.05rem; line-height: 1;">7</span></div>
                                     <div>
                                         <strong style="color: #ffffff; font-size: 1.05rem;">Submission to Concerned Stakeholders:</strong>
                                         <p style="margin: 4px 0 0; font-size: 0.92rem;">Delivering certified copies to shipping lines, CFS operators, customs committees, or legal counsels for final action.</p>
