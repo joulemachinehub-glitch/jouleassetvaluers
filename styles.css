@@ -8504,7 +8504,8 @@ html {
     scroll-behavior: smooth;
 }
 
-.blog-single-content h2[id] {
+.blog-single-content h2[id],
+.blog-single-content div[id] {
     scroll-margin-top: 110px;
 }
 
@@ -8541,6 +8542,10 @@ html {
 .blog-toc-header:hover {
     background: rgba(250, 204, 21, 0.08);
     color: #facc15;
+}
+
+.blog-toc-header:hover span {
+    color: #facc15 !important;
 }
 
 .blog-toc-header-left {
@@ -8606,8 +8611,12 @@ html {
     background: rgba(250, 204, 21, 0.08);
 }
 
+.blog-toc-link:hover span {
+    color: #facc15 !important;
+}
+
 .blog-toc-num {
-    color: #facc15;
+    color: #facc15 !important;
     font-weight: 700;
     min-width: 22px;
     flex-shrink: 0;
