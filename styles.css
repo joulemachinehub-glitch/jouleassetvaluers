@@ -2721,6 +2721,12 @@ textarea.form-input {
     list-style: none;
 }
 
+.blog-single-content ol {
+    margin-bottom: 24px;
+    padding-left: 24px;
+    list-style: decimal;
+}
+
 .blog-single-content li {
     position: relative;
     font-size: 1.05rem;
@@ -2739,6 +2745,36 @@ textarea.form-input {
     top: 3px;
     color: var(--color-accent-dark);
     font-size: 0.95rem;
+}
+
+/* Single-marker safeguard: never show checkmark beside ordered numbers or existing icons */
+.blog-single-content ol li {
+    padding-left: 6px;
+}
+
+.blog-single-content ol li::marker {
+    color: #facc15 !important;
+    font-weight: 700;
+}
+
+.blog-single-content ul.ref-list li,
+.blog-single-content ul[style*="list-style: none"] li,
+.blog-single-content ul[style*="list-style:none"] li,
+.blog-single-content li:has(> i[class*="fa-"]),
+.blog-single-content li:has(> a > i[class*="fa-"]),
+.blog-single-content li:has(> strong > i[class*="fa-"]) {
+    padding-left: 0;
+}
+
+.blog-single-content ol li::before,
+.blog-single-content ul.ref-list li::before,
+.blog-single-content ul[style*="list-style: none"] li::before,
+.blog-single-content ul[style*="list-style:none"] li::before,
+.blog-single-content li:has(> i[class*="fa-"])::before,
+.blog-single-content li:has(> a > i[class*="fa-"])::before,
+.blog-single-content li:has(> strong > i[class*="fa-"])::before {
+    display: none !important;
+    content: none !important;
 }
 
 .blog-share-box {
