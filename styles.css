@@ -11079,4 +11079,36 @@ span.step-num,
     color: #fef08a !important;
 }
 
+/* Home Latest Technical Insights: Strictly 3 columns x 2 rows on Desktop */
+.home-latest-blogs-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 28px !important;
+    margin-bottom: 36px !important;
+    align-items: stretch !important;
+}
+
+.home-latest-blogs-grid .service-card-title,
+.home-latest-blogs-grid .service-card-title a {
+    color: #facc15 !important;
+}
+
+.home-latest-blogs-grid .service-card-title a:hover {
+    color: #fef08a !important;
+}
+
+@media (max-width: 991px) {
+    .home-latest-blogs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 22px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .home-latest-blogs-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+}
+
 
