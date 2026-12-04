@@ -11257,4 +11257,21 @@ span.step-num,
     }
 }
 
+/* Regional Hub Industrial Estates Grid (3-in-a-row Desktop & Mobile) */
+.industrial-areas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: stretch;
+}
+
+.industrial-areas-grid > div {
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.industrial-areas-grid > div:hover {
+    border-color: rgba(250, 204, 21, 0.35) !important;
+    background: rgba(15, 23, 42, 0.9) !important;
+}
+
 
