@@ -1610,6 +1610,11 @@ img {
     gap: 48px;
 }
 
+.blog-layout > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
 /* Inner Single Blog Page Layout (Centered, No Sidebars) */
 .blog-single-layout {
     max-width: 900px;
@@ -1644,6 +1649,9 @@ img {
     display: flex;
     flex-direction: column;
     gap: 40px;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
 }
 
 .blog-large-card {
@@ -1653,6 +1661,8 @@ img {
     box-shadow: var(--shadow-md);
     border: 1px solid var(--color-border);
     transition: var(--transition-normal);
+    max-width: 100%;
+    min-width: 0;
 }
 
 .blog-large-card:hover {
@@ -8451,17 +8461,59 @@ html, body {
     .blog-large-card {
         margin-bottom: 24px !important;
         border-radius: 10px !important;
+        max-width: 100% !important;
     }
 
     .blog-large-body {
         padding: 16px 14px !important;
     }
 
+    .blog-meta,
     .blog-large-card .blog-meta {
         flex-wrap: wrap !important;
-        gap: 10px !important;
+        gap: 8px 14px !important;
         font-size: 0.82rem !important;
         margin-bottom: 14px !important;
+        max-width: 100% !important;
+    }
+
+    .blog-meta-item {
+        white-space: normal !important;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        flex-wrap: wrap;
+        line-height: 1.45;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .service-callout-card .btn,
+    a.btn[style*="nowrap"] {
+        white-space: normal !important;
+        max-width: 100% !important;
+        text-align: center !important;
+        line-height: 1.35 !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .industrial-areas-grid > div {
+        min-width: 0 !important;
+        padding: 10px 6px !important;
+        font-size: 0.78rem !important;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+
+    div[style*="minmax(260px"],
+    div[style*="minmax(280px"],
+    div[style*="minmax(300px"],
+    div[style*="minmax(310px"],
+    div[style*="minmax(320px"],
+    div[style*="minmax(340px"],
+    ul[style*="minmax(260px"],
+    ul[style*="minmax(280px"] {
+        grid-template-columns: minmax(0, 1fr) !important;
     }
 }
 
@@ -8740,7 +8792,7 @@ div.step-num,
 .step-card:hover,
 .step-process-card:hover {
     border-color: #FFC914 !important;
-    transform: translateX(4px) !important;
+    transform: translateY(-2px) !important;
 }
 
 /* Comparison Table */
@@ -10022,7 +10074,8 @@ body {
 /* Container wrapper guaranteeing horizontal scroll containment on all devices */
 .comparison-table-wrapper,
 .table-responsive,
-.blog-table-wrapper {
+.blog-table-wrapper,
+.valuation-table-wrapper {
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -11266,12 +11319,282 @@ span.step-num,
 }
 
 .industrial-areas-grid > div {
-    transition: border-color 0.2s ease, background 0.2s ease;
+    transition: border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .industrial-areas-grid > div:hover {
-    border-color: rgba(250, 204, 21, 0.35) !important;
-    background: rgba(15, 23, 42, 0.9) !important;
+    border-color: #facc15 !important;
+    background: rgba(15, 23, 42, 0.92) !important;
+    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.45), 0 0 12px rgba(250, 204, 21, 0.16) !important;
+    transform: translateY(-2px);
 }
+
+/* ==============================================================================
+   Blog Cards Interactive Hover Border & User Engagement Design
+   ============================================================================== */
+
+/* Keep single-post outer <article> wrapper flat, visible & non-shifting */
+.blog-main-content > .blog-large-card,
+.blog-single-layout > .blog-large-card,
+.blog-main-content .blog-large-body,
+.blog-single-content {
+    overflow: visible !important;
+}
+
+.blog-main-content > .blog-large-card,
+.blog-single-layout > .blog-large-card {
+    transition: none !important;
+}
+
+@media (min-width: 992px) {
+    .blog-sidebar-left,
+    .blog-sidebar-right,
+    .blog-layout .sidebar {
+        padding: 6px 10px 10px 6px !important;
+    }
+}
+
+.blog-main-content > .blog-large-card:hover,
+.blog-single-layout > .blog-large-card:hover {
+    transform: none !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+}
+
+.blog-main-content > .blog-large-card:hover .blog-large-image img,
+.blog-single-layout > .blog-large-card:hover .blog-large-image img {
+    transform: none !important;
+}
+
+/* 1. Homepage Latest Technical Insights Cards & Blog Archive Cards */
+.home-latest-blogs-grid .service-card,
+.blog-posts-list .blog-large-card,
+.blog-card {
+    border: 1.5px solid rgba(250, 204, 21, 0.28) !important;
+    transition: border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.home-latest-blogs-grid .service-card img,
+.blog-posts-list .blog-large-card .blog-large-image img,
+.blog-card .blog-image-box img {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease !important;
+}
+
+.home-latest-blogs-grid .service-card:hover,
+.home-latest-blogs-grid .service-card:focus-within,
+.blog-posts-list .blog-large-card:hover,
+.blog-posts-list .blog-large-card:focus-within,
+.blog-card:hover,
+.blog-card:focus-within {
+    border-color: #facc15 !important;
+    transform: translateY(-6px) !important;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.58),
+                0 0 0 1px rgba(250, 204, 21, 0.48),
+                0 0 26px rgba(250, 204, 21, 0.22) !important;
+}
+
+.home-latest-blogs-grid .service-card:hover img,
+.blog-posts-list .blog-large-card:hover .blog-large-image img,
+.blog-card:hover .blog-image-box img {
+    transform: scale(1.03) !important;
+}
+
+.home-latest-blogs-grid .service-card:hover .service-card-title a,
+.blog-posts-list .blog-large-card:hover .blog-large-title a,
+.blog-card:hover .blog-card-title a {
+    color: #fef08a !important;
+}
+
+.blog-posts-list .blog-large-card .blog-read-more i,
+.home-latest-blogs-grid .service-card .service-card-link i {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+.blog-posts-list .blog-large-card:hover .blog-read-more i,
+.home-latest-blogs-grid .service-card:hover .service-card-link i {
+    transform: translateX(5px);
+    color: #fef08a !important;
+}
+
+/* 2. Blog Sidebar Cards (Navigation, Services, Hubs, Promo, CTA) */
+.blog-nav-card,
+.blog-promo-card,
+.blog-cta-card,
+.blog-layout .sidebar .widget {
+    transition: border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.blog-nav-card:hover,
+.blog-nav-card:focus-within,
+.blog-layout .sidebar .widget:hover {
+    border-color: rgba(250, 204, 21, 0.72) !important;
+    box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(250, 204, 21, 0.28),
+                0 0 18px rgba(250, 204, 21, 0.16) !important;
+}
+
+.blog-promo-card:hover,
+.blog-cta-card:hover {
+    border-color: #facc15 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 16px 34px -8px rgba(0, 0, 0, 0.55),
+                0 0 0 1px rgba(250, 204, 21, 0.45),
+                0 0 22px rgba(250, 204, 21, 0.22) !important;
+}
+
+/* 3. Single Blog Article Interior Cards, Callouts, Steps, FAQs & Cross-Links */
+.blog-single-content div[style*="grid-template-columns"] > a[style*="padding"],
+.blog-large-body div[style*="grid-template-columns"] > a[style*="padding"] {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.blog-single-content div[style*="flex-direction: column"] > div[style*="border-left: 3px solid"] {
+    box-sizing: border-box;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.blog-toc-card,
+.blog-faq-card,
+.faq-item.blog-faq-card,
+.feature-callout,
+.service-callout-card,
+.blog-related-hub-box,
+.related-insights-box,
+.regional-services-callout,
+.blog-regulatory-references,
+.regulatory-disclaimer-box,
+.checklist-box,
+.doc-checklist-box,
+.mistake-card,
+.blog-single-content div[style*="grid-template-columns"] > div[style*="background"],
+.blog-single-content div[style*="grid-template-columns"] > div[style*="border"],
+.blog-single-content div[style*="grid-template-columns"] > a[style*="padding"],
+.blog-large-body div[style*="grid-template-columns"] > div[style*="background"],
+.blog-large-body div[style*="grid-template-columns"] > div[style*="border"],
+.blog-large-body div[style*="grid-template-columns"] > a[style*="padding"],
+.blog-single-content div[style*="flex-direction: column"] > div[style*="border-left: 3px solid"],
+.blog-single-content div[id][style*="border:"] > div[style*="border:"],
+.blog-single-content > div[style*="border:"]:not(.valuation-table-wrapper):not(.comparison-table-wrapper):not(.blog-table-wrapper):not(.table-responsive):not(.faq-accordion):not(#quote-form) {
+    transition: border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.28s ease;
+}
+
+.blog-toc-card:hover,
+.feature-callout:hover,
+.blog-related-hub-box:hover,
+.related-insights-box:hover,
+.regional-services-callout:hover,
+.blog-regulatory-references:hover,
+.regulatory-disclaimer-box:hover,
+.service-callout-card:hover,
+#quote-form:focus-within,
+.blog-single-content > div[style*="border:"]:not(.valuation-table-wrapper):not(.comparison-table-wrapper):not(.blog-table-wrapper):not(.table-responsive):not(.faq-accordion):not(#quote-form):hover {
+    border-color: rgba(250, 204, 21, 0.78) !important;
+    box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.48),
+                0 0 18px rgba(250, 204, 21, 0.16) !important;
+}
+
+/* Preserve thick left stripe on callout boxes */
+.blog-toc-card:hover,
+.blog-single-content .blog-toc-card:hover,
+.feature-callout:hover,
+.blog-single-content .feature-callout:hover,
+.regional-services-callout:hover,
+.blog-single-content .regional-services-callout:hover,
+.blog-regulatory-references:hover,
+.blog-single-content .blog-regulatory-references:hover {
+    border-left-color: #facc15 !important;
+}
+
+/* Interactive small grid cards, checklists & cross-link cards inside blogs */
+.checklist-box:hover,
+.doc-checklist-box:hover,
+.blog-faq-card:hover,
+.faq-item.blog-faq-card:hover,
+.blog-single-content div[style*="grid-template-columns"] > div[style*="background"]:hover,
+.blog-single-content div[style*="grid-template-columns"] > div[style*="border"]:hover,
+.blog-single-content div[style*="grid-template-columns"] > a[style*="padding"]:hover,
+.blog-large-body div[style*="grid-template-columns"] > div[style*="background"]:hover,
+.blog-large-body div[style*="grid-template-columns"] > div[style*="border"]:hover,
+.blog-large-body div[style*="grid-template-columns"] > a[style*="padding"]:hover,
+.blog-single-content div[id][style*="border:"] > div[style*="border:"]:hover {
+    border-color: #facc15 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px -6px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(250, 204, 21, 0.35),
+                0 0 16px rgba(250, 204, 21, 0.18) !important;
+}
+
+.blog-single-content div[style*="grid-template-columns"] > a[style*="padding"]:hover,
+.blog-large-body div[style*="grid-template-columns"] > a[style*="padding"]:hover {
+    background: rgba(250, 204, 21, 0.1) !important;
+    color: #facc15 !important;
+}
+
+.mistake-card:hover {
+    border-color: rgba(250, 204, 21, 0.72) !important;
+    border-left-color: #ef4444 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px -6px rgba(0, 0, 0, 0.5),
+                0 0 16px rgba(250, 204, 21, 0.14) !important;
+}
+
+/* Horizontal step rows & process step cards inside blogs */
+.step-card:hover,
+.step-process-card:hover,
+.blog-single-content div[style*="flex-direction: column"] > div[style*="border-left: 3px solid"]:hover {
+    border-color: #facc15 !important;
+    border-left-color: #facc15 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.45),
+                0 0 16px rgba(250, 204, 21, 0.16) !important;
+}
+
+/* Do not turn quote form field grids into hover cards */
+form div[style*="grid-template-columns"] > div,
+.quote-form div[style*="grid-template-columns"] > div,
+.blog-inline-quote-form div[style*="grid-template-columns"] > div {
+    transition: none !important;
+}
+
+form div[style*="grid-template-columns"] > div:hover,
+.quote-form div[style*="grid-template-columns"] > div:hover,
+.blog-inline-quote-form div[style*="grid-template-columns"] > div:hover {
+    border-color: initial !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Accessibility: respect reduced-motion preference while keeping border color highlight */
+@media (prefers-reduced-motion: reduce) {
+    .home-latest-blogs-grid .service-card:hover,
+    .blog-posts-list .blog-large-card:hover,
+    .blog-card:hover,
+    .blog-promo-card:hover,
+    .blog-cta-card:hover,
+    .checklist-box:hover,
+    .doc-checklist-box:hover,
+    .blog-faq-card:hover,
+    .step-card:hover,
+    .step-process-card:hover,
+    .blog-single-content div[style*="grid-template-columns"] > div[style*="background"]:hover,
+    .blog-single-content div[style*="grid-template-columns"] > div[style*="border"]:hover,
+    .blog-single-content div[style*="grid-template-columns"] > a[style*="padding"]:hover,
+    .blog-large-body div[style*="grid-template-columns"] > div[style*="background"]:hover,
+    .blog-large-body div[style*="grid-template-columns"] > div[style*="border"]:hover,
+    .blog-large-body div[style*="grid-template-columns"] > a[style*="padding"]:hover,
+    .blog-single-content div[style*="flex-direction: column"] > div[style*="border-left: 3px solid"]:hover {
+        transform: none !important;
+    }
+}
+
 
 
