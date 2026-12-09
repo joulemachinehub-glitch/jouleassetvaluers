@@ -96,9 +96,10 @@
 
     <!-- Structured Data (Schema.org JSON-LD - Article, BreadcrumbList, FAQPage) -->
     <script type="application/ld+json">
-    [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
       {
-        "@context": "https://schema.org",
         "@type": "Article",
         "@id": "https://jouleassetvaluers.com/used-machinery-valuation-factors.html#article",
         "headline": "Used Industrial Machinery Valuation: Factors That Affect Market Value",
@@ -128,7 +129,6 @@
         }
       },
       {
-        "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "@id": "https://jouleassetvaluers.com/used-machinery-valuation-factors.html#breadcrumb",
         "itemListElement": [
@@ -153,7 +153,6 @@
         ]
       },
       {
-        "@context": "https://schema.org",
         "@type": "FAQPage",
         "@id": "https://jouleassetvaluers.com/used-machinery-valuation-factors.html#faq",
         "mainEntity": [
@@ -207,7 +206,8 @@
           }
         ]
       }
-    ]
+      ]
+    }
     </script>
     <!-- Professional Service Review & Rating Schema (600 5-Star Ratings) -->
     <script type="application/ld+json">
