@@ -22,6 +22,9 @@
     # Handle legacy joulevaluers.com domain redirects
     RewriteCond %{HTTP_HOST} ^(?:www\.)?joulevaluers\.com$ [NC]
     RewriteRule ^ https://jouleassetvaluers.com%{REQUEST_URI} [L,R=301,NE]
+
+    # Dynamically serve live sitemap.xml on requests so newly uploaded HTML pages auto-appear
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
 </IfModule>
 
 # ==============================================================================

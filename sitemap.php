@@ -1,0 +1,222 @@
+<?php
+/**
+ * Dynamic XML Sitemap Generator for Joule Asset Valuers
+ * Automatically reflects any new HTML pages or blog articles uploaded to the server
+ * while preserving curated ordering and metadata from baseline sitemap.xml.
+ */
+
+declare(strict_types=1);
+
+header('Content-Type: application/xml; charset=utf-8');
+header('Cache-Control: public, max-age=300, must-revalidate');
+
+$baseUrl = 'https://jouleassetvaluers.com/';
+$rootDir = __DIR__;
+$sitemapXmlPath = $rootDir . '/sitemap.xml';
+$today = gmdate('Y-m-d', time() + 19800);
+
+function extractMetaContent(string $html, string $attrName, string $attrValue): string
+{
+    if (!preg_match_all('/<meta\b[^>]+>/i', $html, $tags)) {
+        return '';
+    }
+    foreach ($tags[0] as $tag) {
+        if (preg_match('/\b' . preg_quote($attrName, '/') . '\s*=\s*(?:"' . preg_quote($attrValue, '/') . '"|\'' . preg_quote($attrValue, '/') . '\')/i', $tag)) {
+            if (preg_match('/\bcontent\s*=\s*(?:"([^"]*)"|\'([^\']*)\')/i', $tag, $cm)) {
+                return trim($cm[1] !== '' ? $cm[1] : ($cm[2] ?? ''));
+            }
+        }
+    }
+    return '';
+}
+
+function extractCanonicalHref(string $html): string
+{
+    if (!preg_match_all('/<link\b[^>]+>/i', $html, $tags)) {
+        return '';
+    }
+    foreach ($tags[0] as $tag) {
+        if (preg_match('/\brel\s*=\s*(?:"canonical"|\'canonical\')/i', $tag)) {
+            if (preg_match('/\bhref\s*=\s*(?:"([^"]*)"|\'([^\']*)\')/i', $tag, $hm)) {
+                return trim($hm[1] !== '' ? $hm[1] : ($hm[2] ?? ''));
+            }
+        }
+    }
+    return '';
+}
+
+$existingMeta = [];
+$existingIndex = [];
+if (is_file($sitemapXmlPath)) {
+    $smRaw = (string)file_get_contents($sitemapXmlPath);
+    if (preg_match_all('/<url>\s*<loc>(.*?)<\/loc>(.*?)<\/url>/s', $smRaw, $matches, PREG_SET_ORDER)) {
+        $idx = 0;
+        foreach ($matches as $m) {
+            $loc = trim($m[1]);
+            $inner = $m[2];
+            preg_match('/<lastmod>(.*?)<\/lastmod>/', $inner, $lm);
+            preg_match('/<changefreq>(.*?)<\/changefreq>/', $inner, $cf);
+            preg_match('/<priority>(.*?)<\/priority>/', $inner, $pr);
+            $slug = strpos($loc, $baseUrl) === 0 ? substr($loc, strlen($baseUrl)) : $loc;
+            if ($slug === '') {
+                $slug = 'index.html';
+            }
+            $existingMeta[$slug] = [
+                'lastmod'    => isset($lm[1]) ? trim($lm[1]) : '',
+                'changefreq' => isset($cf[1]) ? trim($cf[1]) : '',
+                'priority'   => isset($pr[1]) ? trim($pr[1]) : '',
+            ];
+            if (!isset($existingIndex[$slug])) {
+                $existingIndex[$slug] = $idx++;
+            }
+        }
+    }
+}
+
+$coreSlugs = ['index.html', 'about.html', 'services.html', 'contact.html', 'blog.html'];
+$legalSlugs = ['sitemap.html', 'privacy-policy.html', 'terms.html'];
+$knownServiceSlugs = [
+    'chartered-engineer-service-for-customs.html',
+    'used-machinery-survey-valuation.html',
+    'epcg-advance-authorisation-certificate.html',
+    'installation-nexus-certificate.html',
+    'dredgers-vessel-survey-valuation.html',
+    'import-metal-scrap-radiation-testing.html',
+    'sez-certification.html',
+    'factory-plants-stability-certificates.html',
+    'third-party-damage-survey.html',
+    'insurance-survey.html',
+    'empty-container-inspection.html',
+    'ucc-disposal-cargo-certification.html',
+    'pan-certification.html',
+    'functionality-certificate.html',
+];
+
+$coreItems = [];
+$regionalItems = [];
+$serviceItems = [];
+$articleItems = [];
+$legalItems = [];
+
+$htmlFiles = glob($rootDir . '/*.html') ?: [];
+sort($htmlFiles, SORT_STRING);
+
+foreach ($htmlFiles as $filePath) {
+    $name = basename($filePath);
+    $headChunk = (string)file_get_contents($filePath, false, null, 0, 65536);
+
+    $robots = extractMetaContent($headChunk, 'name', 'robots');
+    if ($robots !== '' && preg_match('/\bnoindex\b/i', $robots)) {
+        continue;
+    }
+
+    $canonical = extractCanonicalHref($headChunk);
+    $expectedLoc = ($name === 'index.html') ? $baseUrl : ($baseUrl . $name);
+    if ($canonical !== '') {
+        $canNorm = ($canonical === $baseUrl . 'index.html') ? $baseUrl : $canonical;
+        if ($canNorm !== $expectedLoc) {
+            continue;
+        }
+    }
+
+    $prev = $existingMeta[$name] ?? null;
+    if (preg_match('/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/', $headChunk, $dpM) && $dpM[1] > $today) {
+        continue;
+    }
+    $latestJsonDate = '';
+    if (preg_match_all('/"date(?:Modified|Published)"\s*:\s*"(\d{4}-\d{2}-\d{2})/', $headChunk, $dm)) {
+        rsort($dm[1]);
+        $latestJsonDate = $dm[1][0];
+    }
+
+    if ($prev !== null && $prev['lastmod'] !== '') {
+        $lastmod = $prev['lastmod'];
+        if ($latestJsonDate !== '' && $latestJsonDate > $lastmod) {
+            $lastmod = $latestJsonDate;
+        }
+    } elseif ($latestJsonDate !== '') {
+        $lastmod = $latestJsonDate;
+    } else {
+        $mtime = gmdate('Y-m-d', (int)filemtime($filePath));
+        $lastmod = ($mtime <= $today) ? $mtime : $today;
+    }
+
+    $ogType = strtolower(extractMetaContent($headChunk, 'property', 'og:type'));
+    $hasArticleLd = (bool)preg_match('/"@type"\s*:\s*"(?:Article|BlogPosting|NewsArticle)"/', $headChunk);
+    $hasBlogClass = (bool)preg_match('/class="[^"]*blog-single/', $headChunk);
+    $isArticle = ($ogType === 'article') || $hasArticleLd || $hasBlogClass;
+
+    $rank = $existingIndex[$name] ?? 100000;
+
+    if (in_array($name, $coreSlugs, true)) {
+        $cf = ($prev && $prev['changefreq'] !== '') ? $prev['changefreq'] : (in_array($name, ['index.html', 'blog.html'], true) ? 'daily' : 'weekly');
+        $pr = ($prev && $prev['priority'] !== '') ? $prev['priority'] : ($name === 'index.html' ? '1.0' : '0.9');
+        $coreItems[] = ['name' => $name, 'loc' => $expectedLoc, 'lastmod' => $lastmod, 'changefreq' => $cf, 'priority' => $pr, 'rank' => $rank];
+    } elseif (preg_match('/^chartered-engineer-in-.*\.html$/', $name)) {
+        $cf = ($prev && $prev['changefreq'] !== '') ? $prev['changefreq'] : 'weekly';
+        $pr = ($prev && $prev['priority'] !== '') ? $prev['priority'] : '0.9';
+        $regionalItems[] = ['name' => $name, 'loc' => $expectedLoc, 'lastmod' => $lastmod, 'changefreq' => $cf, 'priority' => $pr, 'rank' => $rank];
+    } elseif (in_array($name, $legalSlugs, true) || preg_match('/^(privacy|terms|disclaimer|cookie|sitemap).*\.html$/', $name)) {
+        $cf = ($prev && $prev['changefreq'] !== '') ? $prev['changefreq'] : 'monthly';
+        $pr = ($prev && $prev['priority'] !== '') ? $prev['priority'] : '0.5';
+        $legalItems[] = ['name' => $name, 'loc' => $expectedLoc, 'lastmod' => $lastmod, 'changefreq' => $cf, 'priority' => $pr, 'rank' => $rank];
+    } elseif ($isArticle && !in_array($name, $knownServiceSlugs, true)) {
+        $cf = ($prev && $prev['changefreq'] !== '') ? $prev['changefreq'] : 'weekly';
+        $pr = ($prev && $prev['priority'] !== '') ? $prev['priority'] : '0.8';
+        $articleItems[] = ['name' => $name, 'loc' => $expectedLoc, 'lastmod' => $lastmod, 'changefreq' => $cf, 'priority' => $pr, 'rank' => $rank, 'isNew' => ($prev === null)];
+    } else {
+        $cf = ($prev && $prev['changefreq'] !== '') ? $prev['changefreq'] : 'weekly';
+        $pr = ($prev && $prev['priority'] !== '') ? $prev['priority'] : '0.8';
+        $serviceItems[] = ['name' => $name, 'loc' => $expectedLoc, 'lastmod' => $lastmod, 'changefreq' => $cf, 'priority' => $pr, 'rank' => $rank];
+    }
+}
+
+$sortByRank = static function (array $a, array $b): int {
+    return ($a['rank'] <=> $b['rank']) ?: strcmp($a['name'], $b['name']);
+};
+
+usort($coreItems, $sortByRank);
+usort($regionalItems, $sortByRank);
+usort($serviceItems, $sortByRank);
+usort($legalItems, $sortByRank);
+
+$newArticles = array_values(array_filter($articleItems, static function (array $it): bool { return $it['isNew']; }));
+$oldArticles = array_values(array_filter($articleItems, static function (array $it): bool { return !$it['isNew']; }));
+usort($newArticles, static function (array $a, array $b): int {
+    return strcmp($b['lastmod'], $a['lastmod']) ?: strcmp($a['name'], $b['name']);
+});
+usort($oldArticles, $sortByRank);
+$orderedArticles = array_merge($newArticles, $oldArticles);
+
+echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"' . "\n";
+echo '        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"' . "\n";
+echo '        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9' . "\n";
+echo '        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">' . "\n";
+
+$sections = [
+    ['Primary Core Navigation Pages', $coreItems],
+    ['Major Regional Hub Pages', $regionalItems],
+    ['Core Engineering & Customs Services (' . count($serviceItems) . ' Services)', $serviceItems],
+    ['Technical Blog Articles & Regulatory Guides (' . count($orderedArticles) . ' Articles)', $orderedArticles],
+    ['Informational, Sitemap & Legal Compliance Pages', $legalItems],
+];
+
+foreach ($sections as [$title, $items]) {
+    if (empty($items)) {
+        continue;
+    }
+    echo "\n    <!-- =================================================== -->\n";
+    echo '    <!-- ' . str_replace('--', '-', $title) . " -->\n";
+    echo "    <!-- =================================================== -->\n";
+    foreach ($items as $it) {
+        echo "    <url>\n";
+        echo '        <loc>' . htmlspecialchars($it['loc'], ENT_XML1 | ENT_QUOTES, 'UTF-8') . "</loc>\n";
+        echo '        <lastmod>' . htmlspecialchars($it['lastmod'], ENT_XML1 | ENT_QUOTES, 'UTF-8') . "</lastmod>\n";
+        echo '        <changefreq>' . htmlspecialchars($it['changefreq'], ENT_XML1 | ENT_QUOTES, 'UTF-8') . "</changefreq>\n";
+        echo '        <priority>' . htmlspecialchars($it['priority'], ENT_XML1 | ENT_QUOTES, 'UTF-8') . "</priority>\n";
+        echo "    </url>\n";
+    }
+}
+
+echo "</urlset>\n";
