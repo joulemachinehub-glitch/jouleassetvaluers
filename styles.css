@@ -4000,7 +4000,7 @@ textarea.form-input {
     background: linear-gradient(180deg, #071325 0%, #030812 100%);
     color: #cbd5e1;
     padding-top: 80px;
-    padding-bottom: 30px;
+    padding-bottom: 22px;
     border-top: 3px solid var(--color-primary-light);
     position: relative;
 }
@@ -9461,10 +9461,10 @@ img, video, iframe {
         pointer-events: none !important;
     }
 
-    /* Extra bottom clearance for mobile footers so floating buttons never cover text */
+    /* Compact bottom clearance for mobile footers */
     footer,
     .footer-v2 {
-        padding-bottom: 75px !important;
+        padding-bottom: 24px !important;
     }
 
     /* Tables Horizontal Scrolling Protection */
@@ -11651,25 +11651,24 @@ form div[style*="grid-template-columns"] > div:hover,
     color: #ffffff;
 }
 
-@media (max-width: 768px) {
-    .footer-v2 .footer-bottom-bar {
-        padding-bottom: 58px !important;
-    }
-}
-
 @media (max-width: 576px) {
     .footer-bottom-bar {
-        padding-top: 20px !important;
+        padding-top: 18px !important;
+        padding-bottom: 0 !important;
         gap: 10px !important;
     }
     .footer-bottom-bar .footer-bottom-links {
         row-gap: 6px !important;
-        column-gap: 10px !important;
+        column-gap: 14px !important;
         font-size: 0.82rem;
+    }
+    .footer-bottom-bar .footer-bottom-links span {
+        display: none;
     }
     .footer-v2 .footer-bottom-bar .footer-credit {
         font-size: 0.8rem;
-        padding-top: 12px;
+        padding-top: 10px;
+        margin-top: 2px;
         gap: 6px 8px;
     }
     .footer-v2 .footer-bottom-bar a.footer-credit-link {
