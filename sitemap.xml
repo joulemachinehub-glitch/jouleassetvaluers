@@ -155,8 +155,14 @@
     </url>
 
     <!-- =================================================== -->
-    <!-- Technical Blog Articles & Regulatory Guides (27 Articles) -->
+    <!-- Technical Blog Articles & Regulatory Guides (28 Articles) -->
     <!-- =================================================== -->
+    <url>
+        <loc>https://jouleassetvaluers.com/installation-and-nexus-certificate-services-chennai.html</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
     <url>
         <loc>https://jouleassetvaluers.com/sez-certification-services-chennai-industrial-importers.html</loc>
         <lastmod>2026-12-07</lastmod>
