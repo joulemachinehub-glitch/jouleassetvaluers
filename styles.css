@@ -4200,7 +4200,10 @@ textarea.form-input {
 
 .footer-bottom-links {
     display: flex;
-    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 8px;
+    column-gap: 14px;
     align-items: center;
 }
 
@@ -11595,6 +11598,86 @@ form div[style*="grid-template-columns"] > div:hover,
         transform: none !important;
     }
 }
+
+/* ==========================================================================
+   FOOTER BOTTOM CREDIT BAR (ALL DEVICES)
+   ========================================================================== */
+.footer-v2 .footer-bottom-bar .footer-credit {
+    width: 100%;
+    margin-top: 6px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 10px;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.footer-v2 .footer-bottom-bar a.footer-credit-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(250, 204, 21, 0.1);
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    color: #facc15 !important;
+    font-weight: 700;
+    font-size: 0.84rem;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-v2 .footer-bottom-bar a.footer-credit-link i {
+    font-size: 0.78rem;
+    color: #facc15;
+}
+
+.footer-v2 .footer-bottom-bar a.footer-credit-link:hover {
+    background: rgba(250, 204, 21, 0.22);
+    border-color: #facc15;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(250, 204, 21, 0.28);
+}
+
+.footer-v2 .footer-bottom-bar a.footer-credit-link:hover i {
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .footer-v2 .footer-bottom-bar {
+        padding-bottom: 58px !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-bottom-bar {
+        padding-top: 20px !important;
+        gap: 10px !important;
+    }
+    .footer-bottom-bar .footer-bottom-links {
+        row-gap: 6px !important;
+        column-gap: 10px !important;
+        font-size: 0.82rem;
+    }
+    .footer-v2 .footer-bottom-bar .footer-credit {
+        font-size: 0.8rem;
+        padding-top: 12px;
+        gap: 6px 8px;
+    }
+    .footer-v2 .footer-bottom-bar a.footer-credit-link {
+        padding: 4px 12px;
+        font-size: 0.8rem;
+    }
+}
+
 
 
 
