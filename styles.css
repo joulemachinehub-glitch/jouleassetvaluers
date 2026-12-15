@@ -7723,7 +7723,15 @@ iframe, embed, object {
         padding: 10px !important;
         gap: 8px !important;
         flex-direction: row !important;
+        flex-wrap: wrap !important;
         align-items: center !important;
+    }
+
+    .captcha-hint {
+        flex: 1 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        white-space: normal !important;
     }
 
     .captcha-question-wrap {
@@ -9353,12 +9361,20 @@ img, video, iframe {
     /* Math Captcha Row */
     .captcha-box {
         display: flex !important;
+        flex-wrap: wrap !important;
         align-items: center !important;
         gap: 8px !important;
         width: 100% !important;
         padding: 8px 10px !important;
         box-sizing: border-box !important;
         border-radius: 8px !important;
+    }
+
+    .captcha-hint {
+        flex: 1 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        white-space: normal !important;
     }
 
     .captcha-question-wrap {
@@ -11574,6 +11590,37 @@ form div[style*="grid-template-columns"] > div:hover,
     border-color: initial !important;
     transform: none !important;
     box-shadow: none !important;
+}
+
+/* Keep entered text readable against the dark blog contact panels. */
+.blog-inline-quote-form .form-input {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+    caret-color: #facc15;
+}
+
+.blog-inline-quote-form .form-input::placeholder {
+    color: #94a3b8 !important;
+    opacity: 1;
+    -webkit-text-fill-color: #94a3b8 !important;
+}
+
+.captcha-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.captcha-hint {
+    flex: 1 0 100%;
+    width: 100%;
+    max-width: 100%;
+    font-size: 0.78rem;
+    color: #94a3b8;
+    line-height: 1.4;
+    white-space: normal;
 }
 
 /* Accessibility: respect reduced-motion preference while keeping border color highlight */

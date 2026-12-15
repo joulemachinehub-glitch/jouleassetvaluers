@@ -397,6 +397,40 @@ document.addEventListener('DOMContentLoaded', () => {
         generateProblem();
     }
 
+    function normalizePhoneInput(value) {
+        const allowedValue = value.replace(/[^0-9+().\s-]/g, '');
+        const trimmedValue = allowedValue.replace(/^\s+/, '');
+
+        if (trimmedValue.startsWith('+')) {
+            return '+' + trimmedValue.slice(1).replace(/\+/g, '');
+        }
+
+        return allowedValue.replace(/\+/g, '');
+    }
+
+    function setupPhoneInput(phoneInput) {
+        if (phoneInput.dataset.phoneInputBound === 'true') return;
+
+        phoneInput.dataset.phoneInputBound = 'true';
+        phoneInput.setAttribute('inputmode', 'tel');
+        phoneInput.setAttribute('pattern', '[0-9+().\\s-]{7,30}');
+        phoneInput.setAttribute('title', 'Use 7-15 digits and optional leading +, spaces, parentheses, periods or hyphens.');
+
+        phoneInput.addEventListener('input', () => {
+            const currentValue = phoneInput.value;
+            const cursorPosition = phoneInput.selectionStart;
+            const normalizedValue = normalizePhoneInput(currentValue);
+
+            if (normalizedValue === currentValue) return;
+
+            const normalizedCursor = normalizePhoneInput(currentValue.slice(0, cursorPosition)).length;
+            phoneInput.value = normalizedValue;
+            phoneInput.setSelectionRange(normalizedCursor, normalizedCursor);
+        });
+    }
+
+    document.querySelectorAll('input[type="tel"], input[name="phone"], input#phone').forEach(setupPhoneInput);
+
     // Attach to All Contact Forms
     const contactForms = document.querySelectorAll('form#contactForm, form.quote-form');
     
@@ -437,11 +471,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     nameInput.style.borderColor = 'var(--color-border)';
                 }
 
-                // 2. Phone Number Validation (At least 7 digits, supports +91, spaces, hyphens)
+                // 2. Phone Number Validation (7-15 digits, with optional international formatting)
                 const rawPhone = phoneInput ? phoneInput.value.trim() : '';
                 const cleanDigits = rawPhone.replace(/\D/g, '');
-                if (!phoneInput || cleanDigits.length < 7 || cleanDigits.length > 15) {
-                    validationErrors.push('Please enter a valid phone number (at least 7 to 10 digits).');
+                const validPhoneCharacters = /^[0-9+().\s-]+$/.test(rawPhone);
+                const plusSigns = rawPhone.match(/\+/g) || [];
+                const validPhonePrefix = plusSigns.length === 0 || (plusSigns.length === 1 && rawPhone.startsWith('+'));
+                if (!phoneInput || !validPhoneCharacters || !validPhonePrefix || cleanDigits.length < 7 || cleanDigits.length > 15) {
+                    validationErrors.push('Enter 7-15 digits; only a leading +, spaces, parentheses, periods and hyphens are allowed.');
                     if (phoneInput) {
                         phoneInput.style.borderColor = '#ef4444';
                         if (!firstInvalidElement) firstInvalidElement = phoneInput;

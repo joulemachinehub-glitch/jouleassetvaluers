@@ -80,8 +80,15 @@ if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $errors[] = 'A valid email address is required.';
 }
 
-if (empty($phone) || strlen($phone) < 7) {
-    $errors[] = 'A valid phone number is required.';
+$phoneNumber = trim($phone);
+$phoneDigits = preg_replace('/\D/', '', $phoneNumber);
+$validPhoneCharacters = preg_match('/^[0-9+().\s-]+$/', $phoneNumber) === 1;
+$plusPosition = strpos($phoneNumber, '+');
+$validPhonePrefix = substr_count($phoneNumber, '+') <= 1
+    && ($plusPosition === false || $plusPosition === 0);
+
+if (!$validPhoneCharacters || !$validPhonePrefix || strlen($phoneDigits) < 7 || strlen($phoneDigits) > 15) {
+    $errors[] = 'Enter a valid phone number using 7-15 digits and optional leading +, spaces, parentheses, periods or hyphens.';
 }
 
 if (empty($service)) {
