@@ -120,9 +120,6 @@ foreach ($htmlFiles as $filePath) {
     }
 
     $prev = $existingMeta[$name] ?? null;
-    if (preg_match('/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/', $headChunk, $dpM) && $dpM[1] > $today) {
-        continue;
-    }
     $latestJsonDate = '';
     if (preg_match_all('/"date(?:Modified|Published)"\s*:\s*"(\d{4}-\d{2}-\d{2})/', $headChunk, $dm)) {
         rsort($dm[1]);

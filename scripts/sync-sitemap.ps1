@@ -110,7 +110,7 @@ foreach ($f in $htmlFiles) {
         }
     }
 
-    # Resolve lastmod: preserve existing or pick newer JSON-LD date; skip upcoming scheduled articles (> IST today)
+    # Resolve lastmod: preserve existing or pick newer JSON-LD date.
     $prev = $existingMeta[$name]
     $jsonDates = @()
     foreach ($dm in [regex]::Matches($content, '"date(?:Modified|Published)"\s*:\s*"(\d{4}-\d{2}-\d{2})')) {
@@ -118,10 +118,6 @@ foreach ($f in $htmlFiles) {
     }
     $latestJsonDate = if ($jsonDates.Count -gt 0) { ($jsonDates | Sort-Object -Descending | Select-Object -First 1) } else { $null }
     $pubDate = ([regex]::Match($content, '"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})')).Groups[1].Value
-    if (-not [string]::IsNullOrWhiteSpace($pubDate) -and $pubDate -gt $today) {
-        continue
-    }
-
     if ($null -ne $prev -and -not [string]::IsNullOrWhiteSpace($prev.lastmod)) {
         $lastmod = $prev.lastmod
         if ($latestJsonDate -and $latestJsonDate -gt $lastmod) {

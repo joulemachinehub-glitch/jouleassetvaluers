@@ -27,10 +27,7 @@ foreach ($f in (Get-ChildItem -LiteralPath $Root -Filter '*.html' -File | Sort-O
     }
 
     $datePub = $dpMatch.Groups[1].Value
-    $isUpcoming = ($datePub -gt $todayIst)
-    $targetContent = if ($isUpcoming) { $upcomingRobots } else { $liveRobots }
-
-    if ($isUpcoming) { $upcomingList += "$($f.Name) ($datePub)" } else { $liveCount++ }
+    $liveCount++
 
     $orig = $c
     foreach ($metaName in @('robots', 'googlebot', 'bingbot')) {
@@ -39,9 +36,7 @@ foreach ($f in (Get-ChildItem -LiteralPath $Root -Filter '*.html' -File | Sort-O
             $c = [regex]::Replace($c, $pattern, {
                 param($m)
                 $curVal = $m.Groups[2].Value
-                if ($isUpcoming) {
-                    return $m.Groups[1].Value + $upcomingRobots + $m.Groups[3].Value
-                } elseif ($curVal -match '(?i)\bnoindex\b') {
+                if ($curVal -match '(?i)\bnoindex\b') {
                     return $m.Groups[1].Value + $liveRobots + $m.Groups[3].Value
                 } else {
                     return $m.Value
