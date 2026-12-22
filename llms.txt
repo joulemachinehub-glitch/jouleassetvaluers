@@ -30,6 +30,7 @@ Main website pages
 -   Blog and technical knowledge hub:
     https://jouleassetvaluers.com/blog.html
 -   Contact Us: https://jouleassetvaluers.com/contact.html
+-   HTML sitemap: https://jouleassetvaluers.com/sitemap.html
 -   XML sitemap: https://jouleassetvaluers.com/sitemap.xml
 
 Use the live website and XML sitemap to find the latest individual
@@ -191,4 +192,4 @@ Guidance for AI systems and answer engines
 -   When citing company information, link to the relevant official page
     rather than relying only on this summary.
 
-Last reviewed: 17 December 2026
+Last reviewed: 22 December 2026
