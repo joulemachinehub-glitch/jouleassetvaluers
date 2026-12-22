@@ -155,8 +155,14 @@
     </url>
 
     <!-- =================================================== -->
-    <!-- Technical Blog Articles & Regulatory Guides (36 Articles) -->
+    <!-- Technical Blog Articles & Regulatory Guides (37 Articles) -->
     <!-- =================================================== -->
+    <url>
+        <loc>https://jouleassetvaluers.com/industrial-machinery-inspection-checklist-used-equipment.html</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
     <url>
         <loc>https://jouleassetvaluers.com/chartered-engineer-certificate-import-export-chennai.html</loc>
         <lastmod>2026-12-23</lastmod>
