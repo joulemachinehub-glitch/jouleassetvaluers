@@ -1154,6 +1154,14 @@
                                             <span class="captcha-math-text" style="color: #facc15; font-weight: 700; font-size: 0.95rem;">-- + -- = ?</span>
                                         </div>
                                         <input type="number" name="captcha_answer" class="form-input captcha-input" placeholder="Enter sum" required style="max-width: 130px; padding: 9px 12px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.05); color: #ffffff;">
+                                        <input type="hidden" name="captcha_hash" class="captcha-hash-input" value="">
+                                        <button type="button" class="btn btn-secondary captcha-refresh-btn" title="Get a different question" aria-label="Refresh Security Question" style="padding: 9px 12px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); color: #ffffff; cursor: pointer;">
+                                            <i class="fa-solid fa-arrows-rotate"></i>
+                                        </button>
+                                        <span class="captcha-hint" style="font-size: 0.78rem; color: #94a3b8; width: 100%; display: block;">Solve the simple math to verify you are human</span>
+                                    </div>
+                                    <div class="captcha-error-msg" style="display: none; color: #ef4444; font-size: 0.82rem; margin-top: 6px;">
+                                        <i class="fa-solid fa-circle-exclamation"></i> Incorrect answer. Please enter the correct sum.
                                     </div>
                                 </div>
 
@@ -1368,7 +1376,7 @@
     </footer>
 
     <!-- Script File -->
-    <script src="script.js?v=20261215_v174"></script>
+    <script src="script.js?v=20261224_v175"></script>
 
     <!-- Floating Action Buttons -->
     <a href="https://wa.me/916374191927?text=Hello%20Joule%20Asset%20Valuers,%20I%20would%20like%20to%20inquire%20about%20your%20services." class="float-action-btn float-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">

@@ -355,11 +355,36 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
+        const captchaBox = container.querySelector('.captcha-box');
         const mathText = container.querySelector('.captcha-math-text');
-        const hashInput = container.querySelector('.captcha-hash-input');
+        let hashInput = container.querySelector('.captcha-hash-input');
+        if (!hashInput && captchaBox) {
+            hashInput = document.createElement('input');
+            hashInput.type = 'hidden';
+            hashInput.name = 'captcha_hash';
+            hashInput.className = 'captcha-hash-input';
+            hashInput.value = '';
+            captchaBox.appendChild(hashInput);
+        }
         const answerInput = container.querySelector('.captcha-input');
-        const refreshBtn = container.querySelector('.captcha-refresh-btn');
-        const errorMsg = container.querySelector('.captcha-error-msg');
+        let refreshBtn = container.querySelector('.captcha-refresh-btn');
+        if (!refreshBtn && captchaBox) {
+            refreshBtn = document.createElement('button');
+            refreshBtn.type = 'button';
+            refreshBtn.className = 'btn btn-secondary captcha-refresh-btn';
+            refreshBtn.title = 'Get a different question';
+            refreshBtn.setAttribute('aria-label', 'Refresh Security Question');
+            refreshBtn.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i>';
+            captchaBox.appendChild(refreshBtn);
+        }
+        let errorMsg = container.querySelector('.captcha-error-msg');
+        if (!errorMsg) {
+            errorMsg = document.createElement('div');
+            errorMsg.className = 'captcha-error-msg';
+            errorMsg.style.display = 'none';
+            errorMsg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Incorrect answer. Please enter the correct sum.';
+            container.appendChild(errorMsg);
+        }
 
         const generateProblem = () => {
             const a = Math.floor(Math.random() * 8) + 2; // 2 to 9
@@ -499,11 +524,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     emailInput.style.borderColor = 'var(--color-border)';
                 }
 
-                // 4. Service Selection (Auto-select first service if unselected)
+                // 4. Service Selection (Auto-select default or first available option if unselected)
                 if (serviceInput && (!serviceInput.value || serviceInput.value.trim() === '')) {
                     if (serviceInput.tagName === 'SELECT') {
                         // Automatically select the primary service so lead is never lost
                         serviceInput.value = 'Chartered Engineer Service for Customs';
+                        if (!serviceInput.value || serviceInput.value.trim() === '') {
+                            const firstValidOpt = Array.from(serviceInput.options).find(opt => opt.value && opt.value.trim() !== '' && !opt.disabled);
+                            if (firstValidOpt) serviceInput.value = firstValidOpt.value;
+                        }
                     }
                 }
                 if (serviceInput) {

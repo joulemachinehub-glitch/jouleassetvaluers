@@ -103,9 +103,11 @@ if (empty($message)) {
 $captchaAnswer = trim((string)($data['captcha_answer'] ?? ''));
 $captchaHash   = trim((string)($data['captcha_hash'] ?? ''));
 
-if (!empty($captchaHash) && $captchaAnswer !== '') {
-    $expectedHash = base64_encode(intval($captchaAnswer) . '_salt_joule_2026');
-    if ($captchaHash !== $expectedHash) {
+if (empty($captchaHash) || $captchaAnswer === '' || preg_match('/^-?\d+$/', $captchaAnswer) !== 1) {
+    $errors[] = 'Please complete the security math verification question.';
+} else {
+    $expectedHash = base64_encode(((int)$captchaAnswer) . '_salt_joule_2026');
+    if (!hash_equals($expectedHash, $captchaHash)) {
         $errors[] = 'Security math question answered incorrectly. Please enter the correct sum.';
     }
 }
