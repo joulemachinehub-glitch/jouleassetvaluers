@@ -732,6 +732,107 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Attach to All Footer Subscribe Forms
+    const footerSubscribeForms = document.querySelectorAll('form.footer-subscribe-form');
+    if (footerSubscribeForms.length > 0) {
+        footerSubscribeForms.forEach(form => {
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const emailInput = form.querySelector('input[name="email"]');
+                const hpInput = form.querySelector('input[name="website_url_hp"]');
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const msgBox = form.querySelector('.footer-subscribe-msg');
+                const emailVal = emailInput ? emailInput.value.trim() : '';
+
+                const showSubMessage = (isSuccess, text) => {
+                    if (!msgBox) return;
+                    msgBox.className = 'footer-subscribe-msg ' + (isSuccess ? 'is-success' : 'is-error');
+                    msgBox.innerHTML = isSuccess
+                        ? '<i class="fa-solid fa-circle-check"></i>'
+                        : '<i class="fa-solid fa-circle-exclamation"></i>';
+                    const textSpan = document.createElement('span');
+                    textSpan.textContent = text;
+                    msgBox.appendChild(textSpan);
+                    msgBox.style.display = 'flex';
+                };
+
+                if (msgBox) {
+                    msgBox.style.display = 'none';
+                    msgBox.textContent = '';
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+                if (!emailVal || !emailRegex.test(emailVal)) {
+                    if (emailInput) {
+                        emailInput.classList.add('is-invalid');
+                        try { emailInput.focus(); } catch (err) {}
+                    }
+                    showSubMessage(false, 'Please enter a valid email address (e.g. name@company.com).');
+                    return;
+                }
+
+                if (emailInput) emailInput.classList.remove('is-invalid');
+
+                const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Subscribing...';
+                }
+
+                try {
+                    const response = await fetch('submit_form.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                        body: JSON.stringify({
+                            form_type: 'subscribe',
+                            email: emailVal,
+                            website_url_hp: hpInput ? hpInput.value : '',
+                            page_source: window.location.pathname + window.location.search
+                        })
+                    });
+
+                    const result = await response.json().catch(() => null);
+
+                    if (response.ok && result && result.success) {
+                        if (window.dataLayer) {
+                            window.dataLayer.push({
+                                event: 'footer_subscribe_success',
+                                inquiry_id: result.inquiry_id || '',
+                                page_source: window.location.pathname + window.location.search
+                            });
+                        }
+                        if (emailInput) emailInput.value = '';
+                        showSubMessage(true, result.message || 'Thank you for subscribing! Updates will be sent to your inbox.');
+                    } else {
+                        throw new Error((result && result.message) ? result.message : 'Unable to subscribe right now. Please try again.');
+                    }
+                } catch (err) {
+                    showSubMessage(false, err.message || 'Unable to subscribe right now. Please try again.');
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalBtnHtml;
+                    }
+                }
+            });
+
+            const emailInput = form.querySelector('input[name="email"]');
+            if (emailInput && !emailInput.dataset.subClearBound) {
+                emailInput.dataset.subClearBound = 'true';
+                emailInput.addEventListener('input', () => {
+                    emailInput.classList.remove('is-invalid');
+                    const msgBox = form.querySelector('.footer-subscribe-msg.is-error');
+                    if (msgBox) msgBox.style.display = 'none';
+                });
+            }
+        });
+    }
+
     // ==========================================
     // 8. Scroll Reveal Animation Observer
     // ==========================================
@@ -987,16 +1088,19 @@ document.addEventListener('DOMContentLoaded', () => {
         let hiddenPlayer = playerB;
         let activeIndex = 0;
         let isTransitioning = false;
+        let videoErrorCount = 0;
+        const maxVideoErrors = playlist.length;
 
         // Ensure active player is playing initial video immediately
         activePlayer.muted = true;
         activePlayer.play().catch(function() {
             activePlayer.muted = true;
-            activePlayer.play();
+            activePlayer.play().catch(function() {});
         });
 
         // Preload next video into hidden player
         function prepareHiddenPlayer(nextIdx) {
+            if (videoErrorCount >= maxVideoErrors) return;
             hiddenPlayer.src = encodeURI(playlist[nextIdx]);
             hiddenPlayer.muted = true;
             hiddenPlayer.preload = "auto";
@@ -1007,7 +1111,7 @@ document.addEventListener('DOMContentLoaded', () => {
         prepareHiddenPlayer((activeIndex + 1) % playlist.length);
 
         function triggerTransition() {
-            if (isTransitioning) return;
+            if (isTransitioning || videoErrorCount >= maxVideoErrors) return;
             isTransitioning = true;
 
             const nextIndex = (activeIndex + 1) % playlist.length;
@@ -1041,8 +1145,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (playPromise !== undefined) {
                 playPromise.then(doSwap).catch(function() {
+                    if (hiddenPlayer.error || videoErrorCount >= maxVideoErrors) {
+                        isTransitioning = false;
+                        return;
+                    }
                     hiddenPlayer.muted = true;
-                    hiddenPlayer.play().then(doSwap).catch(doSwap);
+                    hiddenPlayer.play().then(doSwap).catch(function() {
+                        isTransitioning = false;
+                    });
                 });
             } else {
                 doSwap();
@@ -1064,12 +1174,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
         attachActiveListeners(activePlayer);
 
-        activePlayer.onerror = function() {
-            triggerTransition();
-        };
-        hiddenPlayer.onerror = function() {
-            prepareHiddenPlayer((activeIndex + 1) % playlist.length);
-        };
+        playerA.addEventListener('playing', function() { videoErrorCount = 0; });
+        playerB.addEventListener('playing', function() { videoErrorCount = 0; });
+
+        function handleVideoError(player) {
+            videoErrorCount++;
+            if (videoErrorCount >= maxVideoErrors) {
+                isTransitioning = false;
+                return;
+            }
+            if (player === activePlayer) {
+                triggerTransition();
+            } else {
+                prepareHiddenPlayer((activeIndex + 1) % playlist.length);
+            }
+        }
+
+        playerA.onerror = function() { handleVideoError(playerA); };
+        playerB.onerror = function() { handleVideoError(playerB); };
     }
 
     if (window.innerWidth > 768) {

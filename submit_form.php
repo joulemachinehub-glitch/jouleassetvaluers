@@ -59,56 +59,70 @@ if (empty($data)) {
 }
 
 // Sanitize and extract form inputs
-$name       = trim((string)($data['name'] ?? ''));
-$email      = trim((string)($data['email'] ?? ''));
-$phone      = trim((string)($data['phone'] ?? ''));
-$location   = trim((string)($data['location'] ?? $data['address'] ?? ''));
-$service    = trim((string)($data['service'] ?? 'Chartered Engineer & Asset Valuation Consultation'));
+$formType   = strtolower(trim((string)($data['form_type'] ?? 'inquiry')));
+$isSubscribe = ($formType === 'subscribe');
+$name       = preg_replace('/[\r\n]+/', ' ', trim((string)($data['name'] ?? '')));
+$email      = preg_replace('/[\r\n]+/', '', trim((string)($data['email'] ?? '')));
+$phone      = preg_replace('/[\r\n]+/', ' ', trim((string)($data['phone'] ?? '')));
+$location   = preg_replace('/[\r\n]+/', ' ', trim((string)($data['location'] ?? $data['address'] ?? '')));
+$service    = preg_replace('/[\r\n]+/', ' ', trim((string)($data['service'] ?? 'Chartered Engineer & Asset Valuation Consultation')));
 $message    = trim((string)($data['message'] ?? ''));
-$pageSource = trim((string)($data['page_source'] ?? $_SERVER['HTTP_REFERER'] ?? 'Website Direct'));
+$pageSource = preg_replace('/[\r\n]+/', ' ', trim((string)($data['page_source'] ?? $_SERVER['HTTP_REFERER'] ?? 'Website Direct')));
 $ipAddress  = $_SERVER['REMOTE_ADDR'] ?? 'Unknown';
 $userAgent  = substr($_SERVER['HTTP_USER_AGENT'] ?? 'Unknown', 0, 255);
 
 // Validation
 $errors = [];
 
-if (empty($name) || strlen($name) < 2) {
-    $errors[] = 'Please enter your full name.';
-}
+if ($isSubscribe) {
+    if (empty($email) || strlen($email) > 191 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = 'Please enter a valid email address.';
+    }
 
-if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $errors[] = 'A valid email address is required.';
-}
-
-$phoneNumber = trim($phone);
-$phoneDigits = preg_replace('/\D/', '', $phoneNumber);
-$validPhoneCharacters = preg_match('/^[0-9+().\s-]+$/', $phoneNumber) === 1;
-$plusPosition = strpos($phoneNumber, '+');
-$validPhonePrefix = substr_count($phoneNumber, '+') <= 1
-    && ($plusPosition === false || $plusPosition === 0);
-
-if (!$validPhoneCharacters || !$validPhonePrefix || strlen($phoneDigits) < 7 || strlen($phoneDigits) > 15) {
-    $errors[] = 'Enter a valid phone number using 7-15 digits and optional leading +, spaces, parentheses, periods or hyphens.';
-}
-
-if (empty($service)) {
-    $service = 'Chartered Engineer & Asset Valuation Consultation';
-}
-
-if (empty($message)) {
-    $message = 'Inquiry request submitted via website contact form.';
-}
-
-// Anti-Spam Security: Math Captcha Verification
-$captchaAnswer = trim((string)($data['captcha_answer'] ?? ''));
-$captchaHash   = trim((string)($data['captcha_hash'] ?? ''));
-
-if (empty($captchaHash) || $captchaAnswer === '' || preg_match('/^-?\d+$/', $captchaAnswer) !== 1) {
-    $errors[] = 'Please complete the security math verification question.';
+    $name     = 'Newsletter Subscriber';
+    $phone    = 'Not applicable (Subscribe)';
+    $location = 'Website Footer';
+    $service  = 'Technical Insights & Regulatory Updates Subscription';
+    $message  = "Subscriber requested technical insights & regulatory updates via the website footer form on: {$pageSource}";
 } else {
-    $expectedHash = base64_encode(((int)$captchaAnswer) . '_salt_joule_2026');
-    if (!hash_equals($expectedHash, $captchaHash)) {
-        $errors[] = 'Security math question answered incorrectly. Please enter the correct sum.';
+    if (empty($name) || strlen($name) < 2) {
+        $errors[] = 'Please enter your full name.';
+    }
+
+    if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = 'A valid email address is required.';
+    }
+
+    $phoneNumber = trim($phone);
+    $phoneDigits = preg_replace('/\D/', '', $phoneNumber);
+    $validPhoneCharacters = preg_match('/^[0-9+().\s-]+$/', $phoneNumber) === 1;
+    $plusPosition = strpos($phoneNumber, '+');
+    $validPhonePrefix = substr_count($phoneNumber, '+') <= 1
+        && ($plusPosition === false || $plusPosition === 0);
+
+    if (!$validPhoneCharacters || !$validPhonePrefix || strlen($phoneDigits) < 7 || strlen($phoneDigits) > 15) {
+        $errors[] = 'Enter a valid phone number using 7-15 digits and optional leading +, spaces, parentheses, periods or hyphens.';
+    }
+
+    if (empty($service)) {
+        $service = 'Chartered Engineer & Asset Valuation Consultation';
+    }
+
+    if (empty($message)) {
+        $message = 'Inquiry request submitted via website contact form.';
+    }
+
+    // Anti-Spam Security: Math Captcha Verification
+    $captchaAnswer = trim((string)($data['captcha_answer'] ?? ''));
+    $captchaHash   = trim((string)($data['captcha_hash'] ?? ''));
+
+    if (empty($captchaHash) || $captchaAnswer === '' || preg_match('/^-?\d+$/', $captchaAnswer) !== 1) {
+        $errors[] = 'Please complete the security math verification question.';
+    } else {
+        $expectedHash = base64_encode(((int)$captchaAnswer) . '_salt_joule_2026');
+        if (!hash_equals($expectedHash, $captchaHash)) {
+            $errors[] = 'Security math question answered incorrectly. Please enter the correct sum.';
+        }
     }
 }
 
@@ -125,9 +139,13 @@ if (!empty($errors)) {
 // Honeypot spam check
 if (!empty($data['website_url_hp']) || !empty($data['fax_number'])) {
     if (isAjax()) {
-        jsonResponse(true, 'Your inquiry has been submitted successfully.', ['redirect' => 'thank-you.html']);
+        if ($isSubscribe) {
+            jsonResponse(true, 'Thank you for subscribing! Updates will be sent to your inbox.', ['subscribed' => true]);
+        } else {
+            jsonResponse(true, 'Your inquiry has been submitted successfully.', ['redirect' => 'thank-you.html']);
+        }
     } else {
-        header('Location: thank-you.html');
+        header('Location: thank-you.html' . ($isSubscribe ? '?status=subscribed' : ''));
         exit;
     }
 }
@@ -142,9 +160,13 @@ $combinedText = strtolower($name . ' ' . $email . ' ' . $phone . ' ' . $location
 foreach ($spamKeywords as $spamWord) {
     if (strpos($combinedText, $spamWord) !== false) {
         if (isAjax()) {
-            jsonResponse(true, 'Thank you! Your inquiry has been submitted.', ['redirect' => 'thank-you.html']);
+            if ($isSubscribe) {
+                jsonResponse(true, 'Thank you for subscribing! Updates will be sent to your inbox.', ['subscribed' => true]);
+            } else {
+                jsonResponse(true, 'Thank you! Your inquiry has been submitted.', ['redirect' => 'thank-you.html']);
+            }
         } else {
-            header('Location: thank-you.html');
+            header('Location: thank-you.html' . ($isSubscribe ? '?status=subscribed' : ''));
             exit;
         }
     }
@@ -263,7 +285,41 @@ $recipients = [
     'balamuruganp0405@gmail.com'
 ];
 
-$subject = "New Inquiry {$inquiryRef}: {$service} - {$name}";
+$subject = $isSubscribe
+    ? "New Footer Subscriber {$inquiryRef}: {$email}"
+    : "New Inquiry {$inquiryRef}: {$service} - {$name}";
+
+$emailHeaderTag   = $isSubscribe ? 'NEW FOOTER SUBSCRIBER' : 'NEW WEBSITE SERVICE INQUIRY';
+$emailRecordLabel = $isSubscribe ? 'Subscriber ID' : 'Inquiry ID';
+$safeEmailSubject = rawurlencode("Regarding Your Subscription {$inquiryRef} - Joule Asset Valuers");
+
+$actionButtonsHtml = $isSubscribe
+    ? "<a href='mailto:{$email}?subject={$safeEmailSubject}' style='display: inline-block; background-color: #facc15; color: #000000; font-size: 14px; font-weight: 800; padding: 12px 24px; border-radius: 6px; text-decoration: none; box-shadow: 0 4px 12px rgba(250, 204, 21, 0.4);'>&#9993; Email Subscriber</a>"
+    : "<table border='0' cellpadding='0' cellspacing='0'>
+        <tr>
+            <td style='padding: 0 8px;'>
+                <a href='tel:{$phone}' style='display: inline-block; background-color: #facc15; color: #000000; font-size: 14px; font-weight: 800; padding: 12px 24px; border-radius: 6px; text-decoration: none; box-shadow: 0 4px 12px rgba(250, 204, 21, 0.4);'>
+                    &#128222; Call Client Now
+                </a>
+            </td>
+            <td style='padding: 0 8px;'>
+                <a href='mailto:{$email}?subject=Regarding%20Your%20Inquiry%20{$inquiryRef}%20-%20Joule%20Asset%20Valuers' style='display: inline-block; background-color: #071a3d; color: #ffffff; font-size: 14px; font-weight: 700; padding: 12px 24px; border-radius: 6px; text-decoration: none; border: 1px solid #facc15; box-shadow: 0 4px 12px rgba(7, 26, 61, 0.3);'>
+                    &#9993; Reply via Email
+                </a>
+            </td>
+        </tr>
+    </table>";
+
+$phoneRowHtml = $isSubscribe ? '' : "
+                                <!-- Phone Number -->
+                                <tr>
+                                    <td style='padding: 12px 16px; background-color: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 13px; font-weight: 700; color: #475569; text-transform: uppercase;'>
+                                        Phone Number
+                                    </td>
+                                    <td style='padding: 12px 16px; background-color: #ffffff; border-bottom: 1px solid #e2e8f0; font-size: 15px; font-weight: 800; color: #071a3d;'>
+                                        <a href='tel:{$phone}' style='color: #0284c7; text-decoration: none;'>&#128222; {$safePhone}</a>
+                                    </td>
+                                </tr>";
 
 // Gorgeously Aligned, Mobile-Responsive HTML Email Template
 $htmlEmail = "
@@ -272,7 +328,7 @@ $htmlEmail = "
 <head>
     <meta http-equiv='Content-Type' content='text/html; charset=UTF-8' />
     <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-    <title>New Website Inquiry {$inquiryRef}</title>
+    <title>{$emailHeaderTag} {$inquiryRef}</title>
 </head>
 <body style='margin: 0; padding: 0; background-color: #0b1329; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif;'>
     <table border='0' cellpadding='0' cellspacing='0' width='100%' style='table-layout: fixed; background-color: #0b1329; padding: 25px 10px;'>
@@ -295,7 +351,7 @@ $htmlEmail = "
                                             Chartered Engineers &bull; Plant &bull; Machinery Valuers
                                         </p>
                                         <div style='margin-top: 14px; display: inline-block; background-color: rgba(250, 204, 21, 0.15); border: 1px solid #facc15; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; color: #facc15; letter-spacing: 0.5px;'>
-                                            NEW WEBSITE SERVICE INQUIRY
+                                            {$emailHeaderTag}
                                         </div>
                                     </td>
                                 </tr>
@@ -309,7 +365,7 @@ $htmlEmail = "
                             <table border='0' cellpadding='0' cellspacing='0' width='100%'>
                                 <tr>
                                     <td style='font-size: 14px; color: #475569;'>
-                                        Inquiry ID: <strong style='color: #071a3d; font-size: 15px;'>{$inquiryRef}</strong>
+                                        {$emailRecordLabel}: <strong style='color: #071a3d; font-size: 15px;'>{$inquiryRef}</strong>
                                     </td>
                                     <td align='right' style='font-size: 13px; color: #64748b;'>
                                         Received: <strong style='color: #0f172a;'>{$displayDate}</strong>
@@ -324,10 +380,10 @@ $htmlEmail = "
                         <td style='padding: 24px;'>
                             <table border='0' cellpadding='0' cellspacing='0' width='100%' style='border-collapse: separate; border-spacing: 0; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;'>
                                 
-                                <!-- Inquiry ID -->
+                                <!-- Record ID -->
                                 <tr>
                                     <td width='34%' style='padding: 12px 16px; background-color: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 13px; font-weight: 700; color: #475569; text-transform: uppercase;'>
-                                        Inquiry ID
+                                        {$emailRecordLabel}
                                     </td>
                                     <td width='66%' style='padding: 12px 16px; background-color: #ffffff; border-bottom: 1px solid #e2e8f0; font-size: 15px; font-weight: 800; color: #0284c7;'>
                                         {$inquiryRef}
@@ -343,16 +399,7 @@ $htmlEmail = "
                                         {$safeName}
                                     </td>
                                 </tr>
-
-                                <!-- Phone Number -->
-                                <tr>
-                                    <td style='padding: 12px 16px; background-color: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 13px; font-weight: 700; color: #475569; text-transform: uppercase;'>
-                                        Phone Number
-                                    </td>
-                                    <td style='padding: 12px 16px; background-color: #ffffff; border-bottom: 1px solid #e2e8f0; font-size: 15px; font-weight: 800; color: #071a3d;'>
-                                        <a href='tel:{$phone}' style='color: #0284c7; text-decoration: none;'>&#128222; {$safePhone}</a>
-                                    </td>
-                                </tr>
+{$phoneRowHtml}
 
                                 <!-- Email Address -->
                                 <tr>
@@ -379,7 +426,7 @@ $htmlEmail = "
                                 <!-- Location -->
                                 <tr>
                                     <td style='padding: 12px 16px; background-color: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 13px; font-weight: 700; color: #475569; text-transform: uppercase;'>
-                                        Location / City
+                                        Location / Source
                                     </td>
                                     <td style='padding: 12px 16px; background-color: #ffffff; border-bottom: 1px solid #e2e8f0; font-size: 14px; font-weight: 600; color: #0f172a;'>
                                         &#128205; {$safeLocation}
@@ -420,20 +467,7 @@ $htmlEmail = "
                                 <table border='0' cellpadding='0' cellspacing='0' width='100%'>
                                     <tr>
                                         <td align='center'>
-                                            <table border='0' cellpadding='0' cellspacing='0'>
-                                                <tr>
-                                                    <td style='padding: 0 8px;'>
-                                                        <a href='tel:{$phone}' style='display: inline-block; background-color: #facc15; color: #000000; font-size: 14px; font-weight: 800; padding: 12px 24px; border-radius: 6px; text-decoration: none; box-shadow: 0 4px 12px rgba(250, 204, 21, 0.4);'>
-                                                            &#128222; Call Client Now
-                                                        </a>
-                                                    </td>
-                                                    <td style='padding: 0 8px;'>
-                                                        <a href='mailto:{$email}?subject=Regarding%20Your%20Inquiry%20{$inquiryRef}%20-%20Joule%20Asset%20Valuers' style='display: inline-block; background-color: #071a3d; color: #ffffff; font-size: 14px; font-weight: 700; padding: 12px 24px; border-radius: 6px; text-decoration: none; border: 1px solid #facc15; box-shadow: 0 4px 12px rgba(7, 26, 61, 0.3);'>
-                                                            &#9993; Reply via Email
-                                                        </a>
-                                                    </td>
-                                                </tr>
-                                            </table>
+                                            {$actionButtonsHtml}
                                         </td>
                                     </tr>
                                 </table>
@@ -446,7 +480,7 @@ $htmlEmail = "
                     <tr>
                         <td style='background-color: #f1f5f9; padding: 18px 24px; text-align: center; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; line-height: 1.6;'>
                             <strong style='color: #071a3d;'>Joule Asset Valuers &bull; Official Inquiries Portal</strong><br />
-                            Inquiry ID: <code>{$inquiryRef}</code> &bull; Sender IP: {$ipAddress} &bull; Timestamp: {$displayDate}
+                            Record ID: <code>{$inquiryRef}</code> &bull; Sender IP: {$ipAddress} &bull; Timestamp: {$displayDate}
                         </td>
                     </tr>
                 </table>
@@ -460,19 +494,19 @@ $htmlEmail = "
 
 // High-Deliverability Plain-Text Version (Anti-Spam Requirement for SpamAssassin & Gmail)
 $plainTextEmail = "=====================================================\n"
-    . "JOULE ASSET VALUERS - NEW WEBSITE INQUIRY\n"
+    . "JOULE ASSET VALUERS - {$emailHeaderTag}\n"
     . "=====================================================\n"
-    . "Inquiry ID     : {$inquiryRef}\n"
+    . "{$emailRecordLabel} : {$inquiryRef}\n"
     . "Received On    : {$displayDate}\n\n"
     . "CLIENT DETAILS:\n"
     . "-----------------------------------------------------\n"
     . "Client Name    : {$name}\n"
-    . "Phone Number   : {$phone}\n"
+    . ($isSubscribe ? "" : "Phone Number   : {$phone}\n")
     . "Email Address  : {$email}\n"
-    . "Requested Service: {$service}\n"
+    . "Service / Type : {$service}\n"
     . "Location / City: " . (!empty($location) ? $location : 'Not specified') . "\n"
     . "Submitted From : {$pageSource}\n\n"
-    . "REQUIREMENT / MESSAGE DETAILS:\n"
+    . "DETAILS:\n"
     . "-----------------------------------------------------\n"
     . "{$message}\n\n"
     . "=====================================================\n"
@@ -532,11 +566,18 @@ foreach ($recipients as $recipient) {
 // 3. Return Success Response & Redirect to thank-you.html
 // =========================================================================
 if (isAjax()) {
-    jsonResponse(true, 'Thank you! Your inquiry has been submitted successfully. Our engineering team will contact you shortly.', [
-        'inquiry_id' => $inquiryRef,
-        'redirect'   => 'thank-you.html'
-    ]);
+    if ($isSubscribe) {
+        jsonResponse(true, "Thank you for subscribing! Updates will be sent to {$email}.", [
+            'inquiry_id' => $inquiryRef,
+            'subscribed' => true
+        ]);
+    } else {
+        jsonResponse(true, 'Thank you! Your inquiry has been submitted successfully. Our engineering team will contact you shortly.', [
+            'inquiry_id' => $inquiryRef,
+            'redirect'   => 'thank-you.html'
+        ]);
+    }
 } else {
-    header('Location: thank-you.html?status=success&ref=' . urlencode($inquiryRef));
+    header('Location: thank-you.html?status=' . ($isSubscribe ? 'subscribed' : 'success') . '&ref=' . urlencode($inquiryRef));
     exit;
 }
