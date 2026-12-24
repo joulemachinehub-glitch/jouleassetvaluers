@@ -11724,6 +11724,43 @@ form div[style*="grid-template-columns"] > div:hover,
     }
 }
 
+/* ==========================================================================
+   BLOG CONTEXTUAL PROSE & INTERNAL LINK HUB (RESPONSIVE & HOVER)
+   ========================================================================== */
+.blog-contextual-prose {
+    transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.blog-contextual-prose:hover {
+    border-color: rgba(250, 204, 21, 0.72) !important;
+    border-left-color: #facc15 !important;
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.45),
+                0 0 16px rgba(250, 204, 21, 0.14) !important;
+}
+
+.blog-internal-link-hub a,
+.blog-contextual-prose p,
+.blog-contextual-prose a {
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+@media (max-width: 576px) {
+    .blog-contextual-prose {
+        padding: 15px 14px !important;
+        margin: 20px 0 !important;
+    }
+    .blog-internal-link-hub {
+        padding: 18px 14px !important;
+        margin: 24px 0 !important;
+    }
+    .blog-internal-link-hub a {
+        padding: 10px 10px !important;
+        font-size: 0.86rem !important;
+    }
+}
+
+
 
 
 
