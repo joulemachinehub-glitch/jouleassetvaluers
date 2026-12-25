@@ -1,12 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N7DDF4ZZ');</script>
+    <!-- Google Tag Manager (Deferred Post-Paint) -->
+    <script>window.dataLayer=window.dataLayer||[];(function(w,d,s,l,i){var done=false;function loadGtm(){if(done)return;done=true;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}if(d.readyState==='complete'){setTimeout(loadGtm,100);}else{w.addEventListener('load',function(){setTimeout(loadGtm,100);},{once:true});}setTimeout(loadGtm,2500);})(window,document,'script','dataLayer','GTM-N7DDF4ZZ');</script>
     <!-- End Google Tag Manager -->
 
     <meta charset="UTF-8">
@@ -37,10 +33,17 @@
 
     <!-- Favicon & Stylesheets -->
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="stylesheet" href="styles.css?v=20261224_v195">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+    <link rel="preload" as="image" href="chennai-central-landmark-hero-bg.webp" media="(min-width: 769px)">
+    <link rel="preload" as="image" href="chennai-central-landmark-hero-mobile.webp" media="(max-width: 768px)">
+    <link rel="stylesheet" href="styles.min.css?v=20261225_v196">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"></noscript>
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
     {
@@ -480,7 +483,7 @@
     <nav class="navbar" id="navbar">
         <div class="container">
             <a href="/" class="logo">
-                <img src="logo.png" alt="Joule Asset Valuers - Registered Chartered Engineers & Plant Machinery Valuers in Chennai, India" title="Joule Asset Valuers | Chartered Engineer & Industrial Valuation Services" width="240" height="80" style="height: 88px; width: auto; max-height: 92px; display: block;" loading="eager" fetchpriority="high" decoding="async">
+                <picture><source srcset="logo.webp" type="image/webp"><img src="logo.png" alt="Joule Asset Valuers - Registered Chartered Engineers & Plant Machinery Valuers in Chennai, India" title="Joule Asset Valuers | Chartered Engineer & Industrial Valuation Services" width="240" height="80" style="height: 88px; width: auto; max-height: 92px; display: block;" loading="eager" fetchpriority="high" decoding="async"></picture>
             </a>
             
             <div class="mobile-nav-actions">
@@ -504,13 +507,13 @@
     <section class="services-hero-overlay hero-chennai-bg" style="position: relative; padding: 110px 0 95px 0; overflow: hidden; min-height: 75vh; display: flex; align-items: center;">
         <!-- Responsive Background Video (Desktop & Mobile) -->
         <div class="hero-video-wrapper">
-            <video class="hero-bg-video hero-bg-video-desktop video-active" autoplay loop muted playsinline poster="chennai-central-landmark-hero-bg.jpg" src="Chennai%20-%20Desktop.mp4?v=20261107_v120" title="Chartered Engineer in Chennai - Automotive, Industrial Machinery and Port Customs Inspection Video" aria-label="Chennai industrial landmarks, Chennai Port cargo operations, and automotive manufacturing corridor - Joule Asset Valuers">
+            <video class="hero-bg-video hero-bg-video-desktop video-active" loop muted playsinline preload="none" poster="chennai-central-landmark-hero-bg.webp" data-src="Chennai%20-%20Desktop.mp4?v=20261107_v120" title="Chartered Engineer in Chennai - Automotive, Industrial Machinery and Port Customs Inspection Video" aria-label="Chennai industrial landmarks, Chennai Port cargo operations, and automotive manufacturing corridor - Joule Asset Valuers">
                 <source src="Chennai%20-%20Desktop.mp4?v=20261107_v120" type="video/mp4">
                 <source src="Chennai - Desktop.mp4?v=20261107_v120" type="video/mp4">
             
                 <p>Chartered Engineer in Chennai - industrial machinery valuation, port customs clearance, and plant stability certification video by Joule Asset Valuers.</p>
             </video>
-            <video class="hero-bg-video hero-bg-video-mobile video-active" autoplay loop muted playsinline poster="chennai-central-landmark-hero-mobile.jpg" src="Chennai%20-%20Mobile.mp4?v=20261107_v120" title="Chartered Engineer in Chennai - Mobile Video of Industrial Hubs and Port Operations" aria-label="Mobile video of Chennai industrial hubs, Chennai Port, and machinery inspection facilities - Joule Asset Valuers">
+            <video class="hero-bg-video hero-bg-video-mobile video-active" loop muted playsinline preload="none" poster="chennai-central-landmark-hero-mobile.webp" data-src="Chennai%20-%20Mobile.mp4?v=20261107_v120" title="Chartered Engineer in Chennai - Mobile Video of Industrial Hubs and Port Operations" aria-label="Mobile video of Chennai industrial hubs, Chennai Port, and machinery inspection facilities - Joule Asset Valuers">
                 <source src="Chennai%20-%20Mobile.mp4?v=20261107_v120" type="video/mp4">
                 <source src="Chennai - Mobile.mp4?v=20261107_v120" type="video/mp4">
             
@@ -596,7 +599,7 @@
                         <div style="text-align: center;">
                             <!-- 2nd Attached Image: Spencer Plaza Storefront Office -->
                             <div style="position: relative; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border); box-shadow: 0 12px 30px rgba(0,0,0,0.5);">
-                                <img src="spencer-plaza-chennai-office.jpg" alt="Joule Asset Valuers Corporate Headquarters at Spencer Plaza Mall, Anna Salai, Chennai, Tamil Nadu" title="Joule Asset Valuers Head Office - Spencer Plaza Anna Salai Chennai" width="1024" height="576" style="width: 100%; height: auto; display: block; object-fit: cover;" loading="lazy" decoding="async">
+                                <picture><source srcset="spencer-plaza-chennai-office.webp" type="image/webp"><img src="spencer-plaza-chennai-office.jpg" alt="Joule Asset Valuers Corporate Headquarters at Spencer Plaza Mall, Anna Salai, Chennai, Tamil Nadu" title="Joule Asset Valuers Head Office - Spencer Plaza Anna Salai Chennai" width="1024" height="576" style="width: 100%; height: auto; display: block; object-fit: cover;" loading="lazy" decoding="async"></picture>
                             </div>
                         </div>
                     </div>
@@ -1398,7 +1401,7 @@
                 <!-- Kochi Card -->
                 <a href="chartered-engineer-in-kochi.html" class="serviceable-location-card" style="display: flex; flex-direction: column; text-decoration: none; border-radius: 18px; border: 2px solid #FFC914; background: #0c1527; overflow: hidden; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35); transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;">
                     <div class="serviceable-location-img-wrap" style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #070e1c;">
-                        <img src="kochi-serviceable-location.jpg?v=20261107_v120" alt="Chartered Engineer Services in Kochi Cochin - Cochin Port ICTT Customs Certification & Maritime Survey" title="Chartered Engineer in Kochi - Port Customs & Marine Asset Valuation | Joule Asset Valuers" width="1024" height="576" style="width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease;" loading="lazy" decoding="async">
+                        <picture><source srcset="kochi-serviceable-location.webp?v=20261107_v120" type="image/webp"><img src="kochi-serviceable-location.jpg?v=20261107_v120" alt="Chartered Engineer Services in Kochi Cochin - Cochin Port ICTT Customs Certification & Maritime Survey" title="Chartered Engineer in Kochi - Port Customs & Marine Asset Valuation | Joule Asset Valuers" width="1024" height="576" style="width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease;" loading="lazy" decoding="async"></picture>
                     </div>
                     <div class="serviceable-location-bar" style="display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: #0c1527; border-top: 1px solid rgba(255, 201, 20, 0.25);">
                         <div style="display: flex; align-items: center; gap: 10px;">
@@ -1417,7 +1420,7 @@
                 <!-- Bengaluru Card -->
                 <a href="chartered-engineer-in-bangalore.html" class="serviceable-location-card" style="display: flex; flex-direction: column; text-decoration: none; border-radius: 18px; border: 2px solid #FFC914; background: #0c1527; overflow: hidden; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35); transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;">
                     <div class="serviceable-location-img-wrap" style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #070e1c;">
-                        <img src="bengaluru-serviceable-location.jpg?v=20261107_v120" alt="Chartered Engineer Services in Bangalore Bengaluru - High-Tech Industrial Machinery Valuation & Nexus Certification" title="Chartered Engineer in Bangalore - Industrial Asset Valuation Services | Joule Asset Valuers" width="1024" height="576" style="width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease;" loading="lazy" decoding="async">
+                        <picture><source srcset="bengaluru-serviceable-location.webp?v=20261107_v120" type="image/webp"><img src="bengaluru-serviceable-location.jpg?v=20261107_v120" alt="Chartered Engineer Services in Bangalore Bengaluru - High-Tech Industrial Machinery Valuation & Nexus Certification" title="Chartered Engineer in Bangalore - Industrial Asset Valuation Services | Joule Asset Valuers" width="1024" height="576" style="width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease;" loading="lazy" decoding="async"></picture>
                     </div>
                     <div class="serviceable-location-bar" style="display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: #0c1527; border-top: 1px solid rgba(255, 201, 20, 0.25);">
                         <div style="display: flex; align-items: center; gap: 10px;">
@@ -1436,7 +1439,7 @@
                 <!-- Tuticorin Card -->
                 <a href="chartered-engineer-in-tuticorin.html" class="serviceable-location-card" style="display: flex; flex-direction: column; text-decoration: none; border-radius: 18px; border: 2px solid #FFC914; background: #0c1527; overflow: hidden; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35); transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;">
                     <div class="serviceable-location-img-wrap" style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #070e1c;">
-                        <img src="tuticorin-serviceable-location.jpg?v=20261107_v120" alt="Chartered Engineer Services in Tuticorin Thoothukudi - VOC Port Customs Inspection & Industrial Valuation" title="Chartered Engineer in Tuticorin - V.O. Chidambaranar Port Clearance | Joule Asset Valuers" width="1024" height="576" style="width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease;" loading="lazy" decoding="async">
+                        <picture><source srcset="tuticorin-serviceable-location.webp?v=20261107_v120" type="image/webp"><img src="tuticorin-serviceable-location.jpg?v=20261107_v120" alt="Chartered Engineer Services in Tuticorin Thoothukudi - VOC Port Customs Inspection & Industrial Valuation" title="Chartered Engineer in Tuticorin - V.O. Chidambaranar Port Clearance | Joule Asset Valuers" width="1024" height="576" style="width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease;" loading="lazy" decoding="async"></picture>
                     </div>
                     <div class="serviceable-location-bar" style="display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: #0c1527; border-top: 1px solid rgba(255, 201, 20, 0.25);">
                         <div style="display: flex; align-items: center; gap: 10px;">
@@ -1522,11 +1525,11 @@
 <!-- END AUTO-SVC-LINK-HUB -->    <!-- Footer V2 with Video Background -->
             <footer class="footer-v2">
         <div class="footer-video-wrapper">
-            <video class="footer-bg-video footer-bg-video-desktop" preload="none" autoplay loop muted playsinline poster="footer-bg.jpg" title="Joule Asset Valuers - Industrial Machinery Inspection and Valuation Services" aria-label="Industrial machinery and factory equipment inspection video - Joule Asset Valuers">
+            <video class="footer-bg-video footer-bg-video-desktop" preload="none" autoplay loop muted playsinline poster="footer-bg.webp" title="Joule Asset Valuers - Industrial Machinery Inspection and Valuation Services" aria-label="Industrial machinery and factory equipment inspection video - Joule Asset Valuers">
                 <source data-src="Video 1 - Desktop.mp4" type="video/mp4">
                 <p>Industrial machinery inspection and valuation video by Joule Asset Valuers, government-approved Chartered Engineers.</p>
             </video>
-            <video class="footer-bg-video footer-bg-video-mobile" preload="none" autoplay loop muted playsinline poster="footer-mobile-bg.jpg" title="Joule Asset Valuers - Machinery Inspection and Plant Valuation" aria-label="Mobile view of industrial plant machinery inspection - Joule Asset Valuers">
+            <video class="footer-bg-video footer-bg-video-mobile" preload="none" autoplay loop muted playsinline poster="footer-mobile-bg.webp" title="Joule Asset Valuers - Machinery Inspection and Plant Valuation" aria-label="Mobile view of industrial plant machinery inspection - Joule Asset Valuers">
                 <source data-src="Video 1 - Mobile.mp4" type="video/mp4">
                 <p>Industrial plant machinery survey video by Joule Asset Valuers.</p>
             </video>
@@ -1714,7 +1717,7 @@
     </button>
 
     <!-- Main JavaScript File -->
-    <script src="script.js?v=20261224_v176"></script>
+    <script defer src="script.min.js?v=20261225_v196"></script>
 
     <!-- Interactive FAQ Accordion Functionality -->
     <script>

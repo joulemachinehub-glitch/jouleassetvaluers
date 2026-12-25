@@ -1091,7 +1091,14 @@ document.addEventListener('DOMContentLoaded', () => {
         let videoErrorCount = 0;
         const maxVideoErrors = playlist.length;
 
-        // Ensure active player is playing initial video immediately
+        // Hydrate active hero player from deferred data-src only after initial page load
+        if (!activePlayer.getAttribute('src') && activePlayer.hasAttribute('data-src')) {
+            activePlayer.src = activePlayer.getAttribute('data-src');
+            activePlayer.removeAttribute('data-src');
+            activePlayer.load();
+        }
+
+        // Ensure active player is playing initial video cleanly
         activePlayer.muted = true;
         activePlayer.play().catch(function() {
             activePlayer.muted = true;
@@ -1107,8 +1114,10 @@ document.addEventListener('DOMContentLoaded', () => {
             hiddenPlayer.load();
         }
 
-        // Initially prepare Video 2 in hidden player
-        prepareHiddenPlayer((activeIndex + 1) % playlist.length);
+        // Preload Video 2 shortly after Video 1 starts so initial bandwidth stays minimal
+        setTimeout(function() {
+            prepareHiddenPlayer((activeIndex + 1) % playlist.length);
+        }, 1200);
 
         function triggerTransition() {
             if (isTransitioning || videoErrorCount >= maxVideoErrors) return;
@@ -1194,13 +1203,24 @@ document.addEventListener('DOMContentLoaded', () => {
         playerB.onerror = function() { handleVideoError(playerB); };
     }
 
-    if (window.innerWidth > 768) {
-        initSeamlessVideoPlaylist('heroDesktopVideoA', 'heroDesktopVideoB', desktopVideos);
-    } else {
-        initSeamlessVideoPlaylist('heroMobileVideoA', 'heroMobileVideoB', mobileVideos);
-    }
+    const runAfterLoad = function(fn) {
+        const kick = function() {
+            setTimeout(fn, 150);
+        };
+        if (document.readyState === 'complete') {
+            kick();
+        } else {
+            window.addEventListener('load', kick, { once: true });
+        }
+    };
 
-
+    runAfterLoad(function() {
+        if (window.innerWidth > 768) {
+            initSeamlessVideoPlaylist('heroDesktopVideoA', 'heroDesktopVideoB', desktopVideos);
+        } else {
+            initSeamlessVideoPlaylist('heroMobileVideoA', 'heroMobileVideoB', mobileVideos);
+        }
+    });
 
     // ==============================================================================
     // 13. Smart Video Lazy Loader (Zero Initial Bandwidth, Full Original HD Quality)
@@ -1258,24 +1278,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // B. Regional Hero Videos (Chennai, Bangalore, Kochi, Tuticorin)
         const regionalVideos = document.querySelectorAll('section.regional-hero video.hero-bg-video');
-        regionalVideos.forEach(function(video) {
-            const isDesktopVid = video.classList.contains('hero-bg-video-desktop');
-            const isMobileVid = video.classList.contains('hero-bg-video-mobile');
-            if ((isDesktopVid && isMobile) || (isMobileVid && !isMobile)) {
-                video.pause();
-                video.removeAttribute('src');
-                const sources = video.querySelectorAll('source');
-                sources.forEach(function(s) {
-                    s.removeAttribute('src');
+        if (regionalVideos.length > 0) {
+            runAfterLoad(function() {
+                regionalVideos.forEach(function(video) {
+                    const isDesktopVid = video.classList.contains('hero-bg-video-desktop');
+                    const isMobileVid = video.classList.contains('hero-bg-video-mobile');
+                    if ((isDesktopVid && isMobile) || (isMobileVid && !isMobile)) {
+                        video.pause();
+                        video.removeAttribute('src');
+                        const sources = video.querySelectorAll('source');
+                        sources.forEach(function(s) {
+                            s.removeAttribute('src');
+                        });
+                    } else {
+                        if (!video.getAttribute('src') && video.hasAttribute('data-src')) {
+                            video.src = video.getAttribute('data-src');
+                            video.removeAttribute('data-src');
+                            video.load();
+                        }
+                        video.muted = true;
+                        const p = video.play();
+                        if (p !== undefined) {
+                            p.catch(function() { video.muted = true; video.play().catch(function() {}); });
+                        }
+                    }
                 });
-            } else {
-                video.muted = true;
-                const p = video.play();
-                if (p !== undefined) {
-                    p.catch(function() { video.muted = true; video.play(); });
-                }
-            }
-        });
+            });
+        }
     })();
 
 });

@@ -1,12 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-W5B79PLJ');</script>
+    <!-- Google Tag Manager (Deferred Post-Paint) -->
+    <script>window.dataLayer=window.dataLayer||[];(function(w,d,s,l,i){var done=false;function loadGtm(){if(done)return;done=true;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}if(d.readyState==='complete'){setTimeout(loadGtm,100);}else{w.addEventListener('load',function(){setTimeout(loadGtm,100);},{once:true});}setTimeout(loadGtm,2500);})(window,document,'script','dataLayer','GTM-W5B79PLJ');</script>
     <!-- End Google Tag Manager -->
     <!-- Canonical HTTPS & Non-WWW Redirect Enforcer -->
     <script>
@@ -63,14 +59,16 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"></noscript>
     <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <!-- Preload Hero Background Image -->
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles.css?v=20261224_v195">    
+    <link rel="stylesheet" href="styles.min.css?v=20261225_v196">    
     <script>
         (function() {
             const storedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -268,7 +266,7 @@
     <nav class="navbar" id="navbar">
         <div class="container">
             <a href="/" class="logo">
-                <img src="logo.png" alt="Joule Asset Valuers - Registered Chartered Engineers & Plant Machinery Valuers in Chennai, India" title="Joule Asset Valuers | Chartered Engineer & Industrial Valuation Services" width="240" height="80" style="height: 88px; width: auto; max-height: 92px; display: block;" loading="eager" fetchpriority="high" decoding="async">
+                <picture><source srcset="logo.webp" type="image/webp"><img src="logo.png" alt="Joule Asset Valuers - Registered Chartered Engineers & Plant Machinery Valuers in Chennai, India" title="Joule Asset Valuers | Chartered Engineer & Industrial Valuation Services" width="240" height="80" style="height: 88px; width: auto; max-height: 92px; display: block;" loading="eager" fetchpriority="high" decoding="async"></picture>
             </a>
             
             <div class="mobile-nav-actions">
@@ -516,11 +514,11 @@
         <!-- Footer -->
             <footer class="footer-v2">
         <div class="footer-video-wrapper">
-            <video class="footer-bg-video footer-bg-video-desktop" preload="none" autoplay loop muted playsinline poster="footer-bg.jpg" title="Joule Asset Valuers - Industrial Machinery Inspection and Valuation Services" aria-label="Industrial machinery and factory equipment inspection video - Joule Asset Valuers">
+            <video class="footer-bg-video footer-bg-video-desktop" preload="none" autoplay loop muted playsinline poster="footer-bg.webp" title="Joule Asset Valuers - Industrial Machinery Inspection and Valuation Services" aria-label="Industrial machinery and factory equipment inspection video - Joule Asset Valuers">
                 <source data-src="Video 1 - Desktop.mp4" type="video/mp4">
                 <p>Industrial machinery inspection and valuation video by Joule Asset Valuers, government-approved Chartered Engineers.</p>
             </video>
-            <video class="footer-bg-video footer-bg-video-mobile" preload="none" autoplay loop muted playsinline poster="footer-mobile-bg.jpg" title="Joule Asset Valuers - Machinery Inspection and Plant Valuation" aria-label="Mobile view of industrial plant machinery inspection - Joule Asset Valuers">
+            <video class="footer-bg-video footer-bg-video-mobile" preload="none" autoplay loop muted playsinline poster="footer-mobile-bg.webp" title="Joule Asset Valuers - Machinery Inspection and Plant Valuation" aria-label="Mobile view of industrial plant machinery inspection - Joule Asset Valuers">
                 <source data-src="Video 1 - Mobile.mp4" type="video/mp4">
                 <p>Industrial plant machinery survey video by Joule Asset Valuers.</p>
             </video>
@@ -694,7 +692,7 @@
     </footer>
 
     <!-- Script File -->
-    <script src="script.js?v=20261224_v176"></script>
+    <script defer src="script.min.js?v=20261225_v196"></script>
     <!-- Floating Action Buttons: WhatsApp (Left), Call, Scroll Up, Scroll Down (Right) -->
     <a href="https://wa.me/916374191927?text=Hello%20Joule%20Asset%20Valuers,%20I%20would%20like%20to%20inquire%20about%20your%20services." class="float-action-btn float-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>

@@ -1,12 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-W5B79PLJ');</script>
+    <!-- Google Tag Manager (Deferred Post-Paint) -->
+    <script>window.dataLayer=window.dataLayer||[];(function(w,d,s,l,i){var done=false;function loadGtm(){if(done)return;done=true;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}if(d.readyState==='complete'){setTimeout(loadGtm,100);}else{w.addEventListener('load',function(){setTimeout(loadGtm,100);},{once:true});}setTimeout(loadGtm,2500);})(window,document,'script','dataLayer','GTM-W5B79PLJ');</script>
     <!-- End Google Tag Manager -->
     <!-- Canonical HTTPS & Non-WWW Redirect Enforcer -->
     <script>
@@ -62,17 +58,19 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Preload Hero Initial Videos for Instant Zero-Delay Playback -->
-    <link rel="preload" as="video" href="Video%201%20-%20Desktop.mp4" type="video/mp4" media="(min-width: 769px)">
-    <link rel="preload" as="video" href="Video%201%20-%20Mobile.mp4" type="video/mp4" media="(max-width: 768px)">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"></noscript>
+    <!-- Preload Crisp Hero Poster Images Instead of Multi-MB Video Blocker -->
+    <link rel="preload" as="image" href="hero-desktop-poster.webp" type="image/webp" media="(min-width: 769px)">
+    <link rel="preload" as="image" href="hero-mobile-poster.webp" type="image/webp" media="(max-width: 768px)">
     
     <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles.css?v=20261224_v195">    
+    <link rel="stylesheet" href="styles.min.css?v=20261225_v196">    
     <!-- Theme Initializer -->
     <script>
         (function() {
@@ -339,7 +337,7 @@
         <nav class="navbar" id="navbar">
         <div class="container">
             <a href="/" class="logo">
-                <img src="logo.png" alt="Joule Asset Valuers - Registered Chartered Engineers & Plant Machinery Valuers in Chennai, India" title="Joule Asset Valuers | Chartered Engineer & Industrial Valuation Services" width="240" height="80" style="height: 88px; width: auto; max-height: 92px; display: block;" loading="eager" fetchpriority="high" decoding="async">
+                <picture><source srcset="logo.webp" type="image/webp"><img src="logo.png" alt="Joule Asset Valuers - Registered Chartered Engineers & Plant Machinery Valuers in Chennai, India" title="Joule Asset Valuers | Chartered Engineer & Industrial Valuation Services" width="240" height="80" style="height: 88px; width: auto; max-height: 92px; display: block;" loading="eager" fetchpriority="high" decoding="async"></picture>
             </a>
             
                         <div class="mobile-nav-actions">
@@ -362,35 +360,18 @@
     <section class="home-hero-redesign">
         <!-- Continuous 5-Video Seamless Background Loop (Desktop & Mobile) -->
         <div class="hero-video-wrapper">
-            <video id="heroDesktopVideoA" class="hero-bg-video hero-bg-video-desktop video-active" src="Video%201%20-%20Desktop.mp4" autoplay muted playsinline preload="auto" title="Joule Asset Valuers - Industrial Manufacturing Plant and Machinery Inspection Video" aria-label="Modern industrial manufacturing facility, automated production lines, and machinery inspection - Joule Asset Valuers">
+            <video id="heroDesktopVideoA" class="hero-bg-video hero-bg-video-desktop video-active" poster="hero-desktop-poster.webp" data-src="Video%201%20-%20Desktop.mp4" muted playsinline preload="none" title="Joule Asset Valuers - Industrial Manufacturing Plant and Machinery Inspection Video" aria-label="Modern industrial manufacturing facility, automated production lines, and machinery inspection - Joule Asset Valuers">
                 <p>Industrial manufacturing plant and machinery valuation video by Joule Asset Valuers, registered Chartered Engineers.</p>
             </video>
             <video id="heroDesktopVideoB" class="hero-bg-video hero-bg-video-desktop video-hidden" data-src="Video%202%20-%20Desktop.mp4" muted playsinline preload="none" title="Joule Asset Valuers - Port Customs Clearance, Heavy Cargo and Logistics Terminal Operations Video" aria-label="Container port cargo logistics, heavy equipment handling, and customs inspection terminal - Joule Asset Valuers">
                 <p>Port customs clearance and heavy cargo valuation video by Joule Asset Valuers.</p>
             </video>
-            <video id="heroMobileVideoA" class="hero-bg-video hero-bg-video-mobile video-active" src="Video%201%20-%20Mobile.mp4" autoplay muted playsinline preload="auto" title="Joule Asset Valuers - Mobile Video of Industrial Machinery and Plant Inspection" aria-label="Mobile video of industrial equipment valuation and engineering survey - Joule Asset Valuers">
+            <video id="heroMobileVideoA" class="hero-bg-video hero-bg-video-mobile video-active" poster="hero-mobile-poster.webp" data-src="Video%201%20-%20Mobile.mp4" muted playsinline preload="none" title="Joule Asset Valuers - Mobile Video of Industrial Machinery and Plant Inspection" aria-label="Mobile video of industrial equipment valuation and engineering survey - Joule Asset Valuers">
                 <p>Industrial machinery valuation mobile video by Joule Asset Valuers.</p>
             </video>
             <video id="heroMobileVideoB" class="hero-bg-video hero-bg-video-mobile video-hidden" data-src="Video%202%20-%20Mobile.mp4" muted playsinline preload="none" title="Joule Asset Valuers - Mobile Video of Port Freight and Customs Inspection" aria-label="Mobile video of container shipping logistics and customs clearance - Joule Asset Valuers">
                 <p>Port logistics and customs valuation mobile video by Joule Asset Valuers.</p>
             </video>
-            <script>
-                (function() {
-                    var isMobile = window.innerWidth <= 768;
-                    var vidId = isMobile ? 'heroMobileVideoA' : 'heroDesktopVideoA';
-                    var v = document.getElementById(vidId);
-                    if (v) {
-                        v.muted = true;
-                        var p = v.play();
-                        if (p !== undefined) {
-                            p.catch(function() {
-                                v.muted = true;
-                                v.play();
-                            });
-                        }
-                    }
-                })();
-            </script>
             <div class="hero-video-overlay"></div>
         </div>
 
@@ -497,7 +478,7 @@
                     <div class="about-image-bg-glow"></div>
                     <div class="about-intro-image-frame" style="width: 100%;">
                         <div class="about-intro-image-inner">
-                            <img src="office-entrance-chennai-spencer-plaza.jpg?v=20261105" class="office-frame-img" alt="Corporate Entrance Suite at Spencer Plaza Mall Anna Salai - Joule Asset Valuers Chennai Office" title="Joule Asset Valuers Corporate Office Entrance - Spencer Plaza Chennai" width="1024" height="576" loading="lazy" decoding="async">
+                            <picture><source srcset="office-entrance-chennai-spencer-plaza.webp?v=20261105" type="image/webp"><img src="office-entrance-chennai-spencer-plaza.jpg?v=20261105" class="office-frame-img" alt="Corporate Entrance Suite at Spencer Plaza Mall Anna Salai - Joule Asset Valuers Chennai Office" title="Joule Asset Valuers Corporate Office Entrance - Spencer Plaza Chennai" width="1024" height="576" loading="lazy" decoding="async"></picture>
                         </div>
                     </div>
                     <!-- Floating Location Trust Badge -->
@@ -845,7 +826,7 @@
                 <!-- Blog 1 (Latest): Third-Party Industrial Inspection Services in Chennai -->
                 <div class="service-card reveal" style="padding: 0 !important; overflow: hidden !important; display: flex !important; flex-direction: column !important; align-items: stretch !important; border-radius: 12px; border: 1.5px solid rgba(250, 204, 21, 0.45); background-color: #0d1e36;">
                     <a href="third-party-industrial-inspection-services-chennai.html" style="display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0a192f; margin: 0; line-height: 0;">
-                        <img src="blog-third-party-industrial-inspection-services-chennai.jpg" alt="Third-party industrial inspection services for machinery and equipment in Chennai" title="Third Party Inspection Services in Chennai | Joule Asset Valuers" width="1672" height="941" style="width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;" loading="lazy" decoding="async">
+                        <picture><source srcset="blog-third-party-industrial-inspection-services-chennai.webp" type="image/webp"><img src="blog-third-party-industrial-inspection-services-chennai.jpg" alt="Third-party industrial inspection services for machinery and equipment in Chennai" title="Third Party Inspection Services in Chennai | Joule Asset Valuers" width="1672" height="941" style="width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;" loading="lazy" decoding="async"></picture>
                     </a>
                     <div class="service-card-body" style="padding: 24px 22px 22px 22px !important; flex-grow: 1; display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; width: 100%;">
                         <div style="font-size: 0.8rem; font-weight: 700; color: var(--color-accent); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">Industrial Inspection &bull; Dec 28, 2026</div>
@@ -861,7 +842,7 @@
 
                 <div class="service-card reveal reveal-delay-1" style="padding: 0 !important; overflow: hidden !important; display: flex !important; flex-direction: column !important; align-items: stretch !important; border-radius: 12px; border: 1.5px solid rgba(250, 204, 21, 0.45); background-color: #0d1e36;">
                     <a href="factors-affecting-resale-value-industrial-machinery.html" style="display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0a192f; margin: 0; line-height: 0;">
-                        <img src="blog-factors-affecting-resale-value-industrial-machinery.jpg" alt="Factors that affect the resale value of industrial machinery | Joule Asset Valuers" title="Factors Affecting the Resale Value of Industrial Machinery | Joule Asset Valuers" width="1672" height="941" style="width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;" loading="lazy" decoding="async">
+                        <picture><source srcset="blog-factors-affecting-resale-value-industrial-machinery.webp" type="image/webp"><img src="blog-factors-affecting-resale-value-industrial-machinery.jpg" alt="Factors that affect the resale value of industrial machinery | Joule Asset Valuers" title="Factors Affecting the Resale Value of Industrial Machinery | Joule Asset Valuers" width="1672" height="941" style="width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;" loading="lazy" decoding="async"></picture>
                     </a>
                     <div class="service-card-body" style="padding: 24px 22px 22px 22px !important; flex-grow: 1; display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; width: 100%;">
                         <div style="font-size: 0.8rem; font-weight: 700; color: var(--color-accent); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">Machinery Valuation &bull; Dec 26, 2026</div>
@@ -877,7 +858,7 @@
 
                 <div class="service-card reveal reveal-delay-2" style="padding: 0 !important; overflow: hidden !important; display: flex !important; flex-direction: column !important; align-items: stretch !important; border-radius: 12px; border: 1.5px solid rgba(250, 204, 21, 0.45); background-color: #0d1e36;">
                     <a href="industrial-machinery-inspection-checklist-used-equipment.html" style="display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0a192f; margin: 0; line-height: 0;">
-                        <img src="blog-industrial-machinery-inspection-checklist-used-equipment.jpg" alt="Industrial machinery inspection checklist before buying used equipment | Joule Asset Valuers" title="Industrial Machinery Inspection Checklist Before Buying Used Equipment | Joule Asset Valuers" width="1672" height="941" style="width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;" loading="lazy" decoding="async">
+                        <picture><source srcset="blog-industrial-machinery-inspection-checklist-used-equipment.webp" type="image/webp"><img src="blog-industrial-machinery-inspection-checklist-used-equipment.jpg" alt="Industrial machinery inspection checklist before buying used equipment | Joule Asset Valuers" title="Industrial Machinery Inspection Checklist Before Buying Used Equipment | Joule Asset Valuers" width="1672" height="941" style="width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;" loading="lazy" decoding="async"></picture>
                     </a>
                     <div class="service-card-body" style="padding: 24px 22px 22px 22px !important; flex-grow: 1; display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; width: 100%;">
                         <div style="font-size: 0.8rem; font-weight: 700; color: var(--color-accent); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">Machinery Inspection &bull; Dec 25, 2026</div>
@@ -893,7 +874,7 @@
 
                 <div class="service-card reveal" style="padding: 0 !important; overflow: hidden !important; display: flex !important; flex-direction: column !important; align-items: stretch !important; border-radius: 12px; border: 1.5px solid rgba(250, 204, 21, 0.45); background-color: #0d1e36;">
                     <a href="chartered-engineer-certificate-import-export-chennai.html" style="display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0a192f; margin: 0; line-height: 0;">
-                        <img src="blog-chartered-engineer-certificate-import-export-chennai.jpg" alt="Chartered Engineer certification for machinery import and export in Chennai | Joule Asset Valuers" title="Chartered Engineer Certificate for Import &amp; Export in Chennai | Joule Asset Valuers" width="1672" height="941" style="width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;" loading="lazy" decoding="async">
+                        <picture><source srcset="blog-chartered-engineer-certificate-import-export-chennai.webp" type="image/webp"><img src="blog-chartered-engineer-certificate-import-export-chennai.jpg" alt="Chartered Engineer certification for machinery import and export in Chennai | Joule Asset Valuers" title="Chartered Engineer Certificate for Import &amp; Export in Chennai | Joule Asset Valuers" width="1672" height="941" style="width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;" loading="lazy" decoding="async"></picture>
                     </a>
                     <div class="service-card-body" style="padding: 24px 22px 22px 22px !important; flex-grow: 1; display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; width: 100%;">
                         <div style="font-size: 0.8rem; font-weight: 700; color: var(--color-accent); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">Chartered Engineer Services &bull; Dec 23, 2026</div>
@@ -909,7 +890,7 @@
 
                 <div class="service-card reveal reveal-delay-1" style="padding: 0 !important; overflow: hidden !important; display: flex !important; flex-direction: column !important; align-items: stretch !important; border-radius: 12px; border: 1.5px solid rgba(250, 204, 21, 0.45); background-color: #0d1e36;">
                     <a href="used-machinery-survey-valuation-chennai.html" style="display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0a192f; margin: 0; line-height: 0;">
-                        <img src="Used%20Machinery%20Valuation%20in%20Chennai.png" alt="Used machinery survey and valuation for manufacturing units in Chennai | Joule Asset Valuers" title="Used Machinery Survey and Valuation in Chennai | Joule Asset Valuers" width="1672" height="941" style="width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;" loading="lazy" decoding="async">
+                        <picture><source srcset="Used%20Machinery%20Valuation%20in%20Chennai.webp" type="image/webp"><img src="Used%20Machinery%20Valuation%20in%20Chennai.png" alt="Used machinery survey and valuation for manufacturing units in Chennai | Joule Asset Valuers" title="Used Machinery Survey and Valuation in Chennai | Joule Asset Valuers" width="1672" height="941" style="width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;" loading="lazy" decoding="async"></picture>
                     </a>
                     <div class="service-card-body" style="padding: 24px 22px 22px 22px !important; flex-grow: 1; display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; width: 100%;">
                         <div style="font-size: 0.8rem; font-weight: 700; color: var(--color-accent); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">Machinery Valuation &bull; Dec 21, 2026</div>
@@ -925,7 +906,7 @@
 
                 <div class="service-card reveal reveal-delay-2" style="padding: 0 !important; overflow: hidden !important; display: flex !important; flex-direction: column !important; align-items: stretch !important; border-radius: 12px; border: 1.5px solid rgba(250, 204, 21, 0.45); background-color: #0d1e36;">
                     <a href="market-value-vs-salvage-value-of-machinery.html" style="display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0a192f; margin: 0; line-height: 0;">
-                        <img src="Market%20Value%20of%20Machinery.png" alt="Market Value vs Salvage Value of Machinery | Joule Asset Valuers" title="Market Value vs Salvage Value of Machinery: Key Differences | Joule Asset Valuers" width="1672" height="941" style="width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;" loading="lazy" decoding="async">
+                        <picture><source srcset="Market%20Value%20of%20Machinery.webp" type="image/webp"><img src="Market%20Value%20of%20Machinery.png" alt="Market Value vs Salvage Value of Machinery | Joule Asset Valuers" title="Market Value vs Salvage Value of Machinery: Key Differences | Joule Asset Valuers" width="1672" height="941" style="width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;" loading="lazy" decoding="async"></picture>
                     </a>
                     <div class="service-card-body" style="padding: 24px 22px 22px 22px !important; flex-grow: 1; display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; width: 100%;">
                         <div style="font-size: 0.8rem; font-weight: 700; color: var(--color-accent); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">Machinery Valuation &bull; Dec 19, 2026</div>
@@ -956,11 +937,11 @@
             <!-- Footer -->
             <footer class="footer-v2">
         <div class="footer-video-wrapper">
-            <video class="footer-bg-video footer-bg-video-desktop" preload="none" autoplay loop muted playsinline poster="footer-bg.jpg" title="Joule Asset Valuers - Industrial Machinery Inspection and Valuation Services" aria-label="Industrial machinery and factory equipment inspection video - Joule Asset Valuers">
+            <video class="footer-bg-video footer-bg-video-desktop" preload="none" autoplay loop muted playsinline poster="footer-bg.webp" title="Joule Asset Valuers - Industrial Machinery Inspection and Valuation Services" aria-label="Industrial machinery and factory equipment inspection video - Joule Asset Valuers">
                 <source data-src="Video 1 - Desktop.mp4" type="video/mp4">
                 <p>Industrial machinery inspection and valuation video by Joule Asset Valuers, government-approved Chartered Engineers.</p>
             </video>
-            <video class="footer-bg-video footer-bg-video-mobile" preload="none" autoplay loop muted playsinline poster="footer-mobile-bg.jpg" title="Joule Asset Valuers - Machinery Inspection and Plant Valuation" aria-label="Mobile view of industrial plant machinery inspection - Joule Asset Valuers">
+            <video class="footer-bg-video footer-bg-video-mobile" preload="none" autoplay loop muted playsinline poster="footer-mobile-bg.webp" title="Joule Asset Valuers - Machinery Inspection and Plant Valuation" aria-label="Mobile view of industrial plant machinery inspection - Joule Asset Valuers">
                 <source data-src="Video 1 - Mobile.mp4" type="video/mp4">
                 <p>Industrial plant machinery survey video by Joule Asset Valuers.</p>
             </video>
@@ -1134,7 +1115,7 @@
     </footer>
 
     <!-- Script File -->
-    <script src="script.js?v=20261224_v176"></script>
+    <script defer src="script.min.js?v=20261225_v196"></script>
     <!-- Floating Action Buttons: WhatsApp (Left), Call, Scroll Up, Scroll Down (Right) -->
     <a href="https://wa.me/916374191927?text=Hello%20Joule%20Asset%20Valuers,%20I%20would%20like%20to%20inquire%20about%20your%20services." class="float-action-btn float-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>

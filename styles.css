@@ -4003,6 +4003,8 @@ textarea.form-input {
     padding-bottom: 22px;
     border-top: 3px solid var(--color-primary-light);
     position: relative;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
 }
 
 .footer-v2-grid {
@@ -9481,6 +9483,7 @@ img, video, iframe {
     footer,
     .footer-v2 {
         padding-bottom: 24px !important;
+        contain-intrinsic-size: auto 1150px;
     }
 
     /* Tables Horizontal Scrolling Protection */

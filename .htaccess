@@ -28,9 +28,13 @@
 </IfModule>
 
 # ==============================================================================
-# GZIP / BROTLI COMPRESSION (MOD_DEFLATE)
-# Compresses text assets by 70% to 80% to maximize Google PageSpeed & FCP/LCP
+# BROTLI & GZIP COMPRESSION (MOD_BROTLI + MOD_DEFLATE)
+# Compresses text assets by 70% to 85% to maximize Google PageSpeed & FCP/LCP
 # ==============================================================================
+<IfModule mod_brotli.c>
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/xml text/css text/javascript application/javascript application/x-javascript application/json application/xml application/xhtml+xml application/rss+xml image/svg+xml font/ttf font/otf font/eot
+</IfModule>
+
 <IfModule mod_deflate.c>
     AddOutputFilterByType DEFLATE text/html
     AddOutputFilterByType DEFLATE text/plain
