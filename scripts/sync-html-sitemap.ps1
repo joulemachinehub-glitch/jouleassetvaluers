@@ -164,7 +164,8 @@ if ($mainListMatch.Success) {
         '                        <li><a href="privacy-policy.html" class="sitemap-link"><i class="fa-solid fa-angle-right"></i><span>Privacy Policy</span></a></li>',
         '                        <li><a href="terms.html" class="sitemap-link"><i class="fa-solid fa-angle-right"></i><span>Terms of Service</span></a></li>',
         '                        <li><a href="sitemap.html" class="sitemap-link"><i class="fa-solid fa-angle-right"></i><span>HTML Sitemap</span></a></li>',
-        '                        <li><a href="sitemap.xml" class="sitemap-link"><i class="fa-solid fa-code"></i><span>XML Sitemap</span></a></li>'
+        '                        <li><a href="sitemap.xml" class="sitemap-link"><i class="fa-solid fa-code"></i><span>XML Sitemap</span></a></li>',
+        '                        <li><a href="rss.xml" class="sitemap-link"><i class="fa-solid fa-rss"></i><span>RSS Technical Feed</span></a></li>'
     ) -join "`r`n"
     $newHtml = $newHtml.Substring(0, $mainListMatch.Groups[2].Index) + $desiredMainList.TrimStart() + $newHtml.Substring($mainListMatch.Groups[2].Index + $mainListMatch.Groups[2].Length)
 }
@@ -234,7 +235,7 @@ if ($normNew -ne $normCur) {
         }
     }
     if (-not $Quiet) {
-        Write-Output "Updated sitemap.html: core+legal+xml=9, regional=$($regionalPages.Count), services=$($servicePages.Count), articles=$($orderedArticles.Count)"
+        Write-Output "Updated sitemap.html: core+legal+xml+rss=10, regional=$($regionalPages.Count), services=$($servicePages.Count), articles=$($orderedArticles.Count)"
     }
 } else {
     if (-not $Quiet) {

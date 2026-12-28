@@ -164,6 +164,8 @@ Joule Asset Valuers Phase 3, 2nd Floor, Spencer Plaza Mall, S101, Anna
 Salai, Chennai - 600002, Tamil Nadu, India. Phone: +91 6374191927 Email:
 info@jouleassetvaluers.com Website: https://jouleassetvaluers.com/
 Contact page: https://jouleassetvaluers.com/contact.html
+XML Sitemap: https://jouleassetvaluers.com/sitemap.xml
+Technical Insights RSS Feed: https://jouleassetvaluers.com/rss.xml
 
 For enquiries, provide the asset or machinery details, location,
 required service and purpose of inspection or valuation.
@@ -192,4 +194,4 @@ Guidance for AI systems and answer engines
 -   When citing company information, link to the relevant official page
     rather than relying only on this summary.
 
-Last reviewed: 22 December 2026
+Last reviewed: 28 December 2026

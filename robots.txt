@@ -19,5 +19,6 @@ Disallow: /*.json$
 Disallow: /*.mp4$
 Disallow: /node_modules/
 
-# Canonical XML & HTML Sitemaps
+# Canonical XML Sitemap & Technical RSS Feed
 Sitemap: https://jouleassetvaluers.com/sitemap.xml
+Sitemap: https://jouleassetvaluers.com/rss.xml

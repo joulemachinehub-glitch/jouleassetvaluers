@@ -4,15 +4,17 @@ set -e
 # Automatically apply noindex, nofollow to future-dated blogs and sync sitemap.xml before commit
 changed_html=$(git diff --cached --name-only --diff-filter=ACMRD -- '*.html' | grep -E '^[^/]+\.html$' || true)
 if [ -n "$changed_html" ]; then
-    echo "[auto-sitemap] Syncing scheduled blog robots tags, sitemap.xml, and sitemap.html..."
+    echo "[auto-sitemap] Syncing scheduled blog robots tags, sitemap.xml, sitemap.html, and rss.xml..."
     if command -v pwsh >/dev/null 2>&1; then
         pwsh -NoProfile -File "./scripts/sync-blog-publishing.ps1" -Quiet
         pwsh -NoProfile -File "./scripts/sync-sitemap.ps1" -Quiet
         pwsh -NoProfile -File "./scripts/sync-html-sitemap.ps1" -Quiet
+        pwsh -NoProfile -File "./scripts/sync-rss.ps1" -Quiet
     else
         powershell.exe -NoProfile -ExecutionPolicy Bypass -File "./scripts/sync-blog-publishing.ps1" -Quiet
         powershell.exe -NoProfile -ExecutionPolicy Bypass -File "./scripts/sync-sitemap.ps1" -Quiet
         powershell.exe -NoProfile -ExecutionPolicy Bypass -File "./scripts/sync-html-sitemap.ps1" -Quiet
+        powershell.exe -NoProfile -ExecutionPolicy Bypass -File "./scripts/sync-rss.ps1" -Quiet
     fi
     git add $changed_html
     if [ -f "sitemap.xml" ]; then
@@ -20,5 +22,8 @@ if [ -n "$changed_html" ]; then
     fi
     if [ -f "sitemap.html" ]; then
         git add sitemap.html
+    fi
+    if [ -f "rss.xml" ]; then
+        git add rss.xml
     fi
 fi

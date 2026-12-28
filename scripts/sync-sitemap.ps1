@@ -1,14 +1,20 @@
 param(
-    [string]$Root = (Split-Path -Parent $PSScriptRoot),
+    [string]$Root = '',
+    [string]$TouchFiles = '',
+    [switch]$ResetDatesFromJson,
     [switch]$Force,
     [switch]$Quiet
 )
 
 $ErrorActionPreference = 'Stop'
+if ([string]::IsNullOrWhiteSpace($Root)) {
+    $Root = if ($PSScriptRoot) { Split-Path -Parent $PSScriptRoot } else { (Get-Location).Path }
+}
 $utf8 = [System.Text.UTF8Encoding]::new($false)
 $baseUrl = 'https://jouleassetvaluers.com/'
 $sitemapPath = Join-Path $Root 'sitemap.xml'
 $today = [System.DateTimeOffset]::UtcNow.AddMinutes(330).ToString('yyyy-MM-dd')
+$touchSet = @($TouchFiles -split ',' | ForEach-Object { $_.Trim() } | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
 
 function Get-MetaContent {
     param([string]$Html, [string]$AttrName, [string]$AttrValue)
@@ -36,6 +42,27 @@ function Get-CanonicalHref {
         }
     }
     return ''
+}
+
+function Get-SitemapImageLoc {
+    param([string]$Html, [string]$RootDir, [string]$Base)
+    $raw = Get-MetaContent -Html $Html -AttrName 'property' -AttrValue 'og:image'
+    if ([string]::IsNullOrWhiteSpace($raw) -or -not $raw.StartsWith($Base)) {
+        return ''
+    }
+    $rel = $raw.Substring($Base.Length)
+    $rel = ($rel -split '\?')[0]
+    $relDecoded = [uri]::UnescapeDataString($rel)
+    $webpRel = [regex]::Replace($relDecoded, '\.(jpg|jpeg|png)$', '.webp', 'IgnoreCase')
+    $chosenRel = $null
+    if ($webpRel -ne $relDecoded -and (Test-Path -LiteralPath (Join-Path $RootDir ($webpRel -replace '/', '\')) -PathType Leaf)) {
+        $chosenRel = $webpRel
+    } elseif (Test-Path -LiteralPath (Join-Path $RootDir ($relDecoded -replace '/', '\')) -PathType Leaf) {
+        $chosenRel = $relDecoded
+    }
+    if (-not $chosenRel) { return '' }
+    $encoded = (($chosenRel -split '/') | ForEach-Object { [uri]::EscapeDataString($_) }) -join '/'
+    return $Base + $encoded
 }
 
 # Parse existing sitemap.xml to preserve curated metadata and relative ordering
@@ -110,15 +137,28 @@ foreach ($f in $htmlFiles) {
         }
     }
 
-    # Resolve lastmod: preserve existing or pick newer JSON-LD date.
+    # Resolve lastmod: honest baseline from JSON dates, today for TouchFiles, or preserve valid previous date <= today.
     $prev = $existingMeta[$name]
     $jsonDates = @()
     foreach ($dm in [regex]::Matches($content, '"date(?:Modified|Published)"\s*:\s*"(\d{4}-\d{2}-\d{2})')) {
-        $jsonDates += $dm.Groups[1].Value
+        $dVal = $dm.Groups[1].Value
+        if ($dVal -le $today) {
+            $jsonDates += $dVal
+        }
     }
     $latestJsonDate = if ($jsonDates.Count -gt 0) { ($jsonDates | Sort-Object -Descending | Select-Object -First 1) } else { $null }
-    $pubDate = ([regex]::Match($content, '"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})')).Groups[1].Value
-    if ($null -ne $prev -and -not [string]::IsNullOrWhiteSpace($prev.lastmod)) {
+    if ($touchSet -contains $name) {
+        $lastmod = $today
+    } elseif ($ResetDatesFromJson) {
+        if ($latestJsonDate) {
+            $lastmod = $latestJsonDate
+        } elseif ($name -in @('about.html', 'contact.html', 'privacy-policy.html', 'terms.html', 'sitemap.html')) {
+            $lastmod = '2026-12-25'
+        } else {
+            $mtime = $f.LastWriteTime.ToString('yyyy-MM-dd')
+            $lastmod = if ($mtime -le $today) { $mtime } else { $today }
+        }
+    } elseif ($null -ne $prev -and -not [string]::IsNullOrWhiteSpace($prev.lastmod) -and $prev.lastmod -le $today) {
         $lastmod = $prev.lastmod
         if ($latestJsonDate -and $latestJsonDate -gt $lastmod) {
             $lastmod = $latestJsonDate
@@ -129,6 +169,8 @@ foreach ($f in $htmlFiles) {
         $mtime = $f.LastWriteTime.ToString('yyyy-MM-dd')
         $lastmod = if ($mtime -le $today) { $mtime } else { $today }
     }
+
+    $imgLoc = Get-SitemapImageLoc -Html $content -RootDir $Root -Base $baseUrl
 
     # Determine category & metadata
     $ogType = (Get-MetaContent -Html $content -AttrName 'property' -AttrValue 'og:type').Trim().ToLowerInvariant()
@@ -141,30 +183,30 @@ foreach ($f in $htmlFiles) {
     if ($name -in $coreSlugs) {
         $cf = if ($prev -and $prev.changefreq) { $prev.changefreq } elseif ($name -in @('index.html', 'blog.html')) { 'daily' } else { 'weekly' }
         $pr = if ($prev -and $prev.priority) { $prev.priority } elseif ($name -eq 'index.html') { '1.0' } else { '0.9' }
-        $coreItems += [pscustomobject]@{ Name = $name; Loc = $expectedLoc; LastMod = $lastmod; ChangeFreq = $cf; Priority = $pr; Rank = $orderRank }
+        $coreItems += [pscustomobject]@{ Name = $name; Loc = $expectedLoc; LastMod = $lastmod; ChangeFreq = $cf; Priority = $pr; Image = $imgLoc; Rank = $orderRank }
     } elseif ($name -match '^chartered-engineer-in-.*\.html$') {
         $cf = if ($prev -and $prev.changefreq) { $prev.changefreq } else { 'weekly' }
         $pr = if ($prev -and $prev.priority) { $prev.priority } else { '0.9' }
-        $regionalItems += [pscustomobject]@{ Name = $name; Loc = $expectedLoc; LastMod = $lastmod; ChangeFreq = $cf; Priority = $pr; Rank = $orderRank }
+        $regionalItems += [pscustomobject]@{ Name = $name; Loc = $expectedLoc; LastMod = $lastmod; ChangeFreq = $cf; Priority = $pr; Image = $imgLoc; Rank = $orderRank }
     } elseif ($name -in $legalSlugs -or $name -match '^(privacy|terms|disclaimer|cookie|sitemap).*\.html$') {
         $cf = if ($prev -and $prev.changefreq) { $prev.changefreq } else { 'monthly' }
         $pr = if ($prev -and $prev.priority) { $prev.priority } else { '0.5' }
-        $legalItems += [pscustomobject]@{ Name = $name; Loc = $expectedLoc; LastMod = $lastmod; ChangeFreq = $cf; Priority = $pr; Rank = $orderRank }
+        $legalItems += [pscustomobject]@{ Name = $name; Loc = $expectedLoc; LastMod = $lastmod; ChangeFreq = $cf; Priority = $pr; Image = $imgLoc; Rank = $orderRank }
     } elseif ($isArticle -and ($name -notin $knownServiceSlugs)) {
         $cf = if ($prev -and $prev.changefreq) { $prev.changefreq } else { 'weekly' }
         $pr = if ($prev -and $prev.priority) { $prev.priority } else { '0.8' }
-        $articleItems += [pscustomobject]@{ Name = $name; Loc = $expectedLoc; LastMod = $lastmod; ChangeFreq = $cf; Priority = $pr; Rank = $orderRank; IsNew = ($null -eq $prev) }
+        $articleItems += [pscustomobject]@{ Name = $name; Loc = $expectedLoc; LastMod = $lastmod; ChangeFreq = $cf; Priority = $pr; Image = $imgLoc; Rank = $orderRank; IsNew = ($null -eq $prev) }
     } else {
         $cf = if ($prev -and $prev.changefreq) { $prev.changefreq } else { 'weekly' }
         $pr = if ($prev -and $prev.priority) { $prev.priority } else { '0.8' }
-        $serviceItems += [pscustomobject]@{ Name = $name; Loc = $expectedLoc; LastMod = $lastmod; ChangeFreq = $cf; Priority = $pr; Rank = $orderRank }
+        $serviceItems += [pscustomobject]@{ Name = $name; Loc = $expectedLoc; LastMod = $lastmod; ChangeFreq = $cf; Priority = $pr; Image = $imgLoc; Rank = $orderRank }
     }
 }
 
 $coreItems     = @($coreItems | Sort-Object Rank, Name)
 $regionalItems = @($regionalItems | Sort-Object Rank, Name)
 $serviceItems  = @($serviceItems | Sort-Object Rank, Name)
-$existingArticles = @($articleItems | Where-Object { -not $_.IsNew } | Sort-Object Rank)
+$existingArticles = @($articleItems | Where-Object { -not $_.IsNew } | Sort-Object Rank, Name)
 $newArticles      = @($articleItems | Where-Object { $_.IsNew } | Sort-Object @{Expression = 'LastMod'; Descending = $true}, Name)
 $orderedArticles  = @($newArticles + $existingArticles)
 $legalItems    = @($legalItems | Sort-Object Rank, Name)
@@ -176,34 +218,42 @@ function Append-SitemapSection {
         [array]$Items
     )
     if ($Items.Count -eq 0) { return }
-    $null = $Sb.Append("`r`n    <!-- =================================================== -->`r`n")
-    $null = $Sb.Append("    <!-- $Title -->`r`n")
-    $null = $Sb.Append("    <!-- =================================================== -->`r`n")
+    $cleanTitle = ($Title -replace '--', '-').Trim()
+    $null = $Sb.Append("`n    <!-- =================================================== -->`n")
+    $null = $Sb.Append("    <!-- $cleanTitle -->`n")
+    $null = $Sb.Append("    <!-- =================================================== -->`n")
     foreach ($it in $Items) {
         $escapedLoc = [System.Security.SecurityElement]::Escape($it.Loc)
-        $null = $Sb.Append("    <url>`r`n")
-        $null = $Sb.Append("        <loc>$escapedLoc</loc>`r`n")
-        $null = $Sb.Append("        <lastmod>$($it.LastMod)</lastmod>`r`n")
-        $null = $Sb.Append("        <changefreq>$($it.ChangeFreq)</changefreq>`r`n")
-        $null = $Sb.Append("        <priority>$($it.Priority)</priority>`r`n")
-        $null = $Sb.Append("    </url>`r`n")
+        $null = $Sb.Append("    <url>`n")
+        $null = $Sb.Append("        <loc>$escapedLoc</loc>`n")
+        $null = $Sb.Append("        <lastmod>$($it.LastMod)</lastmod>`n")
+        $null = $Sb.Append("        <changefreq>$($it.ChangeFreq)</changefreq>`n")
+        $null = $Sb.Append("        <priority>$($it.Priority)</priority>`n")
+        if (-not [string]::IsNullOrWhiteSpace($it.Image)) {
+            $escapedImg = [System.Security.SecurityElement]::Escape($it.Image)
+            $null = $Sb.Append("        <image:image>`n")
+            $null = $Sb.Append("            <image:loc>$escapedImg</image:loc>`n")
+            $null = $Sb.Append("        </image:image>`n")
+        }
+        $null = $Sb.Append("    </url>`n")
     }
 }
 
 $sb = [System.Text.StringBuilder]::new()
-$null = $sb.Append('<?xml version="1.0" encoding="UTF-8"?>' + "`r`n")
-$null = $sb.Append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"' + "`r`n")
-$null = $sb.Append('        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"' + "`r`n")
-$null = $sb.Append('        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9' + "`r`n")
-$null = $sb.Append('        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">' + "`r`n")
+$null = $sb.Append('<?xml version="1.0" encoding="UTF-8"?>' + "`n")
+$null = $sb.Append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"' + "`n")
+$null = $sb.Append('        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"' + "`n")
+$null = $sb.Append('        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"' + "`n")
+$null = $sb.Append('        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9' + "`n")
+$null = $sb.Append('        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">' + "`n")
 
-Append-SitemapSection -Sb $sb -Title 'Primary Core Navigation Pages                      ' -Items $coreItems
-Append-SitemapSection -Sb $sb -Title 'Major Regional Hub Pages                           ' -Items $regionalItems
-Append-SitemapSection -Sb $sb -Title ("Core Engineering & Customs Services ($($serviceItems.Count) Services)  ") -Items $serviceItems
-Append-SitemapSection -Sb $sb -Title ("Technical Blog Articles & Regulatory Guides ($($orderedArticles.Count) Articles)") -Items $orderedArticles
-Append-SitemapSection -Sb $sb -Title 'Informational, Sitemap & Legal Compliance Pages    ' -Items $legalItems
+Append-SitemapSection -Sb $sb -Title 'Primary Core Navigation Pages' -Items $coreItems
+Append-SitemapSection -Sb $sb -Title 'Major Regional Hub Pages' -Items $regionalItems
+Append-SitemapSection -Sb $sb -Title "Core Engineering & Customs Services ($($serviceItems.Count) Services)" -Items $serviceItems
+Append-SitemapSection -Sb $sb -Title "Technical Blog Articles & Regulatory Guides ($($orderedArticles.Count) Articles)" -Items $orderedArticles
+Append-SitemapSection -Sb $sb -Title 'Informational, Sitemap & Legal Compliance Pages' -Items $legalItems
 
-$null = $sb.Append("`r`n</urlset>`r`n")
+$null = $sb.Append("</urlset>`n")
 $newXmlText = $sb.ToString()
 
 # Validate well-formed XML before writing

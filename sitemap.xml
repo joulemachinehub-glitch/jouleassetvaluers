@@ -1,157 +1,227 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
     <!-- =================================================== -->
-    <!-- Primary Core Navigation Pages                       -->
+    <!-- Primary Core Navigation Pages -->
     <!-- =================================================== -->
     <url>
         <loc>https://jouleassetvaluers.com/</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <priority>1.0</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/about.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/services.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/contact.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-25</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/blog.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.9</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
 
     <!-- =================================================== -->
-    <!-- Major Regional Hub Pages                            -->
+    <!-- Major Regional Hub Pages -->
     <!-- =================================================== -->
     <url>
         <loc>https://jouleassetvaluers.com/chartered-engineer-in-chennai.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/chennai-central-landmark-hero-bg.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/chartered-engineer-in-bangalore.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/chartered-engineer-in-bangalore.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/chartered-engineer-in-kochi.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/chartered-engineer-in-kochi.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/chartered-engineer-in-tuticorin.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/chartered-engineer-in-tuticorin.jpg</image:loc>
+        </image:image>
     </url>
 
     <!-- =================================================== -->
-    <!-- Core Engineering & Customs Services (14 Services)   -->
+    <!-- Core Engineering & Customs Services (14 Services) -->
     <!-- =================================================== -->
     <url>
         <loc>https://jouleassetvaluers.com/chartered-engineer-service-for-customs.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/used-machinery-survey-valuation.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/epcg-advance-authorisation-certificate.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/installation-nexus-certificate.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/dredgers-vessel-survey-valuation.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/import-metal-scrap-radiation-testing.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/sez-certification.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/factory-plants-stability-certificates.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/third-party-damage-survey.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/insurance-survey.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/empty-container-inspection.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/ucc-disposal-cargo-certification.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/pan-certification.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/functionality-certificate.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
 
     <!-- =================================================== -->
@@ -162,256 +232,381 @@
         <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-third-party-industrial-inspection-services-chennai.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/factors-affecting-resale-value-industrial-machinery.html</loc>
-        <lastmod>2026-12-26</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-factors-affecting-resale-value-industrial-machinery.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/industrial-machinery-inspection-checklist-used-equipment.html</loc>
-        <lastmod>2026-12-25</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-industrial-machinery-inspection-checklist-used-equipment.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/chartered-engineer-certificate-import-export-chennai.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-chartered-engineer-certificate-import-export-chennai.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/used-machinery-survey-valuation-chennai.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/Used%20Machinery%20Valuation%20in%20Chennai.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/market-value-vs-salvage-value-of-machinery.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/Market%20Value%20of%20Machinery.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/industrial-asset-valuation-insurance-accounting-business.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/Industrial%20Asset%20Valuation.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/metal-scrap-inspection-radiation-testing-chennai.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/Metal%20Scrap%20Inspection%20and%20Radiation%20Testing%20in%20Chennai.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/insurance-surveyor-services-industrial-claims-chennai.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-insurance-surveyor-services-industrial-claims-chennai.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/how-professional-asset-valuation-helps-businesses.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-12</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-how-professional-asset-valuation-helps-businesses.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/documents-required-used-machinery-import-india.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-11</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-documents-required-used-machinery-import-india.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/installation-and-nexus-certificate-services-chennai.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-09</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-installation-and-nexus-certificate-services-chennai.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/sez-certification-services-chennai-industrial-importers.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-sez-certification-services-chennai-industrial-importers.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/plant-and-machinery-valuation-methods-explained.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-05</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-plant-and-machinery-valuation-methods-explained.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/what-is-machinery-functionality-certificate-and-when-needed.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-what-is-machinery-functionality-certificate-and-when-needed.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/machinery-functionality-certificate-services-chennai.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-machinery-functionality-certificate-services-chennai.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/uncleared-cargo-survey-disposal-certification-chennai.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-uncleared-cargo-survey-disposal-certification-chennai.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/empty-container-inspection-services-chennai.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-empty-container-inspection-services-chennai.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/common-causes-industrial-equipment-damage-during-transit.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-11-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-common-causes-industrial-equipment-damage-during-transit.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/how-to-prepare-industrial-machinery-valuation-report.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-how-to-prepare-industrial-machinery-valuation-report.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/chartered-engineer-certificate-advance-authorisation-chennai.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-11-26</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-chartered-engineer-certificate-advance-authorisation-chennai.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/third-party-machinery-damage-survey-chennai.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-third-party-machinery-damage-survey-chennai.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/empty-shipping-container-inspection-checklist-common-defects.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-11-21</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-empty-shipping-container-inspection.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/metal-scrap-radiation-testing-import-india.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-11-20</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-metal-scrap-radiation-testing-import-india.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/dredger-vessel-valuation-services-chennai.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-11-18</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-dredger-vessel-valuation-services-chennai.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/how-to-assess-remaining-useful-life-industrial-equipment.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-11-15</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-how-to-assess-remaining-useful-life-industrial-equipment.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/what-does-industrial-machinery-inspection-report-include.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-11-15</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-what-does-industrial-machinery-inspection-report-include.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/industrial-machinery-insurance-survey-chennai.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-11-14</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-industrial-machinery-insurance-survey-chennai.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/factory-plant-stability-certificate-chennai.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-11-09</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-factory-plant-stability-certificate-chennai.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/machinery-installation-certificate-vs-nexus-certificate.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-11-08</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-machinery-installation-certificate-vs-nexus-certificate.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/epcg-scheme-documentation-mistakes-importers-avoid.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-11-12</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-epcg-scheme-documentation-mistakes-importers-avoid.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/plant-machinery-valuation-services-chennai.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-plant-and-machinery-valuation-services-chennai.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/epcg-machinery-installation-certificate.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-epcg-machinery-installation-certificate.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/used-machinery-valuation-factors.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-10-31</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-used-machinery-valuation-factors.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/customs-value-used-machinery-calculated-india.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-10-29</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-customs-value-used-machinery-calculated-india.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/used-machinery-valuation-services-chennai.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-10-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-used-machinery-valuation-services-chennai.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/chartered-engineer-certificate-customs-chennai.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-10-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-chartered-engineer-certificate-customs-chennai.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/marine-asset-valuation-dredger-vessel.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-10-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-marine-asset-valuation-dredger-vessel.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/chartered-engineer-certificate-customs-india.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-10-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-chartered-engineer-certificate-customs-india.webp</image:loc>
+        </image:image>
     </url>
 
     <!-- =================================================== -->
-    <!-- Informational, Sitemap & Legal Compliance Pages     -->
+    <!-- Informational, Sitemap & Legal Compliance Pages -->
     <!-- =================================================== -->
     <url>
         <loc>https://jouleassetvaluers.com/sitemap.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/privacy-policy.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-25</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://jouleassetvaluers.com/terms.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-25</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/logo.webp</image:loc>
+        </image:image>
     </url>
-
 </urlset>
