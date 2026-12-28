@@ -225,8 +225,35 @@
     </url>
 
     <!-- =================================================== -->
-    <!-- Technical Blog Articles & Regulatory Guides (39 Articles) -->
+    <!-- Technical Blog Articles & Regulatory Guides (42 Articles) -->
     <!-- =================================================== -->
+    <url>
+        <loc>https://jouleassetvaluers.com/industrial-asset-documentation-certification-guide.html</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-industrial-asset-documentation-certification-guide.webp</image:loc>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://jouleassetvaluers.com/dredger-vessel-valuation-key-inspection-factors.html</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-dredger-vessel-valuation-key-inspection-factors.webp</image:loc>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://jouleassetvaluers.com/choose-industrial-asset-valuation-company-india.html</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://jouleassetvaluers.com/blog-choose-industrial-asset-valuation-company-india.webp</image:loc>
+        </image:image>
+    </url>
     <url>
         <loc>https://jouleassetvaluers.com/third-party-industrial-inspection-services-chennai.html</loc>
         <lastmod>2026-12-28</lastmod>
