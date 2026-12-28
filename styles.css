@@ -1,3 +1,40 @@
+/* Metric-Matched Font Fallbacks (Eliminate Webfont CLS) */
+@font-face {
+    font-family: 'Poppins Fallback';
+    src: local('Arial'), local('Helvetica Neue'), local('Segoe UI');
+    size-adjust: 112%;
+    ascent-override: 93%;
+    descent-override: 31%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Inter Fallback';
+    src: local('Arial'), local('Helvetica Neue'), local('Segoe UI');
+    size-adjust: 107%;
+    ascent-override: 90%;
+    descent-override: 22%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans Fallback';
+    src: local('Arial'), local('Helvetica Neue'), local('Segoe UI');
+    size-adjust: 108%;
+    ascent-override: 91%;
+    descent-override: 23%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: 'Space Grotesk Fallback';
+    src: local('Arial'), local('Helvetica Neue'), local('Segoe UI');
+    size-adjust: 110%;
+    ascent-override: 92%;
+    descent-override: 26%;
+    line-gap-override: 0%;
+}
+
 /* ==========================================================================
    Joule Asset Valuers - Chartered Engineer Website Stylesheet
    ========================================================================== */
@@ -33,8 +70,8 @@
     --shadow-accent: 0 10px 15px -3px rgba(250, 204, 21, 0.2);
 
     /* Fonts */
-    --font-heading: 'Poppins', sans-serif;
-    --font-body: 'Inter', sans-serif;
+    --font-heading: 'Poppins', 'Poppins Fallback', sans-serif;
+    --font-body: 'Inter', 'Inter Fallback', sans-serif;
     
     /* Transitions */
     --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -89,7 +126,7 @@ body {
 
 /* Theme Smooth Transitions */
 section, .navbar, .feature-card, .service-card, .testimonial-card, .contact-info-card, .contact-form-panel, .timeline-content, .widget, .skill-tag, .filter-btn, .about-image-wrapper, .about-intro-image-frame, .hero-image-frame {
-    transition: background-color var(--transition-normal), border-color var(--transition-normal), color var(--transition-normal), box-shadow var(--transition-normal), transform var(--transition-normal);
+    transition: background-color var(--transition-normal), border-color var(--transition-normal), color var(--transition-normal), transform var(--transition-normal);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -439,6 +476,7 @@ img {
     top: 0;
     left: 0;
     width: 100%;
+    min-height: 90px;
     z-index: 1000;
     background-color: #0a192f !important;
     background: #0a192f !important;
@@ -1403,7 +1441,7 @@ img {
 }
 
 .service-card-link i, .blog-card-link i {
-    transition: var(--transition-fast);
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease;
 }
 
 .service-card:hover .service-card-link i,
@@ -1537,8 +1575,9 @@ img {
 .testimonial-avatar {
     width: 48px;
     height: 48px;
-    background-color: var(--color-primary-light);
+    background-color: #1e3a8a;
     color: #ffffff;
+    border: 2px solid var(--color-accent);
     font-family: var(--font-heading);
     font-weight: 700;
     display: flex;
@@ -2202,7 +2241,8 @@ img {
     color: var(--color-accent);
 }
 
-.contact-info-details h4 {
+.contact-info-details h4,
+.contact-info-details h2 {
     font-size: 1.05rem;
     color: var(--color-text-dark);
     margin-bottom: 6px;
@@ -2271,7 +2311,7 @@ img {
     font-size: 0.95rem;
     color: var(--color-text-dark);
     outline: none;
-    transition: var(--transition-fast);
+    transition: box-shadow 0.2s ease;
 }
 
 .form-input:focus {
@@ -3422,7 +3462,7 @@ textarea.form-input {
     justify-content: center;
     font-size: 0.85rem;
     color: #facc15 !important;
-    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease !important;
     flex-shrink: 0;
 }
 
@@ -4753,13 +4793,13 @@ textarea.form-input {
 
 .hero-bg-video {
     position: absolute;
-    top: 50%;
-    left: 50%;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     min-width: 100%;
     min-height: 100%;
-    width: auto;
-    height: auto;
-    transform: translate(-50%, -50%);
+    transform: none;
     object-fit: cover;
     pointer-events: none;
     background-color: #0a192f !important;
@@ -5469,7 +5509,8 @@ textarea.form-input {
         white-space: normal !important;
     }
 
-        .contact-info-details h4 {
+        .contact-info-details h4,
+        .contact-info-details h2 {
         text-align: center !important;
         word-break: break-word !important;
         overflow-wrap: break-word !important;
@@ -7119,7 +7160,9 @@ section.section-bg-dark p,
 }
 
 .contact-info-details h4,
-.contact-info-card h4 {
+.contact-info-details h2,
+.contact-info-card h4,
+.contact-info-card h2 {
     text-align: center !important;
     margin: 0 auto 8px auto !important;
     width: 100% !important;
@@ -8552,7 +8595,8 @@ html, body {
 }
 
 .blog-single-content h5,
-.regional-services-callout h5 {
+.regional-services-callout h5,
+.regional-callout-heading {
     font-size: 0.98rem !important;
     font-weight: 700 !important;
     color: var(--color-accent, #facc15) !important;
@@ -8563,7 +8607,8 @@ html, body {
 }
 
 .blog-single-content h6,
-.regional-services-callout h6 {
+.regional-services-callout h6,
+.regional-callout-sub {
     font-size: 0.84rem !important;
     font-weight: 500 !important;
     color: #94a3b8 !important;
@@ -8574,8 +8619,9 @@ html, body {
     text-align: left !important;
 }
 
-/* Footer Semantic H5/H6 Typography */
-.footer-v2 h5 {
+/* Footer Semantic Typography */
+.footer-v2 h5,
+.footer-brand-tagline {
     font-size: 0.85rem !important;
     font-weight: 600 !important;
     color: var(--color-accent, #facc15) !important;
@@ -8585,7 +8631,8 @@ html, body {
     text-align: left !important;
 }
 
-.footer-v2 h6 {
+.footer-v2 h6,
+.footer-address-heading {
     font-size: 0.92rem !important;
     font-weight: 700 !important;
     color: var(--color-accent, #facc15) !important;
@@ -8596,6 +8643,11 @@ html, body {
     align-items: center !important;
     gap: 10px !important;
     text-align: left !important;
+}
+
+.footer-brand-title {
+    font-family: var(--font-heading);
+    line-height: 1.2;
 }
 
 /* =================================================== */
@@ -12095,6 +12147,62 @@ form div[style*="grid-template-columns"] > div:hover,
     .blog-priority-strip {
         padding: 16px;
     }
+}
+
+/* Rotating Light Effect for Image Containers (CSS-only, zero JS forced reflow) */
+@property --light-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.gallery-item,
+.service-image-box,
+.blog-image-box,
+.blog-large-image,
+.about-intro-image-frame,
+.hero-image-frame,
+.lightbox-content,
+.light-effect-wrapper {
+    position: relative;
+}
+
+.gallery-item::after,
+.service-image-box::after,
+.blog-image-box::after,
+.blog-large-image::after,
+.about-intro-image-frame::after,
+.hero-image-frame::after,
+.lightbox-content::after,
+.light-effect-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 4px;
+    background: conic-gradient(from var(--light-angle), transparent 30%, var(--color-accent, #facc15) 50%, transparent 70%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: spinLight 3s linear infinite;
+    pointer-events: none;
+    z-index: 10;
+}
+
+@keyframes spinLight {
+    100% { --light-angle: 360deg; }
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 
