@@ -127,7 +127,7 @@ foreach ($f in (Get-ChildItem -LiteralPath $Root -Filter '*.html' -File | Sort-O
     $desc = [System.Net.WebUtility]::HtmlDecode(($descRaw -replace '\s+', ' ').Trim())
 
     $dpM = [regex]::Match($c, '"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})')
-    $dateStr = if ($dpM.Success -and $dpM.Groups[1].Value -le $today) { $dpM.Groups[1].Value } else { $today }
+    $dateStr = if ($dpM.Success) { $dpM.Groups[1].Value } else { $today }
     $dtOffset = [System.DateTimeOffset]::ParseExact("$dateStr 09:00:00 +05:30", 'yyyy-MM-dd HH:mm:ss zzz', [System.Globalization.CultureInfo]::InvariantCulture)
     $pubRfc = $dtOffset.ToString('ddd, dd MMM yyyy HH:mm:ss zzz', [System.Globalization.CultureInfo]::InvariantCulture).Replace('+05:30', '+0530')
 

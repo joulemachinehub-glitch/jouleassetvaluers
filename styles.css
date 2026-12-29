@@ -1,7 +1,7 @@
 /* Metric-Matched Font Fallbacks (Eliminate Webfont CLS) */
 @font-face {
     font-family: 'Poppins Fallback';
-    src: local('Arial'), local('Helvetica Neue'), local('Segoe UI');
+    src: local('Arial'), local('Helvetica Neue'), local('Segoe UI'), local('Roboto'), local('Noto Sans'), local('Liberation Sans'), local('DejaVu Sans');
     size-adjust: 112%;
     ascent-override: 93%;
     descent-override: 31%;
@@ -10,7 +10,7 @@
 
 @font-face {
     font-family: 'Inter Fallback';
-    src: local('Arial'), local('Helvetica Neue'), local('Segoe UI');
+    src: local('Arial'), local('Helvetica Neue'), local('Segoe UI'), local('Roboto'), local('Noto Sans'), local('Liberation Sans'), local('DejaVu Sans');
     size-adjust: 107%;
     ascent-override: 90%;
     descent-override: 22%;
@@ -19,7 +19,7 @@
 
 @font-face {
     font-family: 'Plus Jakarta Sans Fallback';
-    src: local('Arial'), local('Helvetica Neue'), local('Segoe UI');
+    src: local('Arial'), local('Helvetica Neue'), local('Segoe UI'), local('Roboto'), local('Noto Sans'), local('Liberation Sans'), local('DejaVu Sans');
     size-adjust: 108%;
     ascent-override: 91%;
     descent-override: 23%;
@@ -28,7 +28,7 @@
 
 @font-face {
     font-family: 'Space Grotesk Fallback';
-    src: local('Arial'), local('Helvetica Neue'), local('Segoe UI');
+    src: local('Arial'), local('Helvetica Neue'), local('Segoe UI'), local('Roboto'), local('Noto Sans'), local('Liberation Sans'), local('DejaVu Sans');
     size-adjust: 110%;
     ascent-override: 92%;
     descent-override: 26%;
@@ -934,10 +934,10 @@ img {
     z-index: 2;
     padding: 3px; /* 3px rotating border outer area */
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-xl);
-    transition: var(--transition-slow);
+    box-shadow: 0 0 25px rgba(250, 204, 21, 0.25), var(--shadow-xl);
+    transition: transform var(--transition-slow), opacity var(--transition-slow);
     overflow: hidden;
-    animation: floatImage 6s ease-in-out infinite, lightningHero 8s ease-in-out infinite;
+    animation: floatImage 6s ease-in-out infinite;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -980,7 +980,7 @@ img {
     content: '';
     position: absolute;
     top: 0;
-    left: -150%;
+    left: 0;
     width: 60%;
     height: 100%;
     background: linear-gradient(
@@ -989,7 +989,7 @@ img {
         rgba(255, 255, 255, 0.65) 50%,
         rgba(255, 255, 255, 0) 100%
     );
-    transform: skewX(-25deg);
+    transform: translateX(-250%) skewX(-25deg);
     z-index: 3; /* Stack above image (z-index: 1) and bottom vignette overlay (z-index: 2) */
     pointer-events: none;
     animation: lightningSweep 8s ease-in-out infinite;
@@ -1175,7 +1175,7 @@ img {
     z-index: 1;
     animation: wave 10s ease-in-out infinite alternate-reverse;
     pointer-events: none;
-    transition: var(--transition-slow);
+    transition: transform var(--transition-slow), opacity var(--transition-slow);
 }
 
 [data-theme="dark"] .about-image-bg-glow {
@@ -1195,11 +1195,11 @@ img {
     z-index: 2;
     padding: 3px; /* 3px rotating border */
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
-    transition: var(--transition-slow);
+    box-shadow: 0 0 22px rgba(250, 204, 21, 0.22), var(--shadow-lg);
+    transition: transform var(--transition-slow), opacity var(--transition-slow);
     overflow: hidden;
     width: 100%;
-    animation: floatImage 6s ease-in-out infinite, lightningAbout 8s ease-in-out infinite;
+    animation: floatImage 6s ease-in-out infinite;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1242,7 +1242,7 @@ img {
     content: '';
     position: absolute;
     top: 0;
-    left: -150%;
+    left: 0;
     width: 60%;
     height: 100%;
     background: linear-gradient(
@@ -1251,7 +1251,7 @@ img {
         rgba(255, 255, 255, 0.65) 50%,
         rgba(255, 255, 255, 0) 100%
     );
-    transform: skewX(-25deg);
+    transform: translateX(-250%) skewX(-25deg);
     z-index: 3; /* Stack above image (z-index: 1) and bottom vignette overlay (z-index: 2) */
     pointer-events: none;
     animation: lightningSweep 8s ease-in-out infinite;
@@ -2432,10 +2432,10 @@ textarea.form-input {
     color: var(--color-accent);
 }
 
-/* Animations */
+/* Animations (GPU-Composited Only) */
 @keyframes wave {
-    0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; transform: rotate(5deg); }
-    100% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; transform: rotate(-5deg); }
+    0% { transform: rotate(5deg) scale(1); }
+    100% { transform: rotate(-5deg) scale(1.04); }
 }
 
 @keyframes floatImage {
@@ -3680,24 +3680,24 @@ textarea.form-input {
     }
 }
 
-/* Sweep sheen animation over the image */
+/* Sweep sheen animation over the image (composited transform only) */
 @keyframes lightningSweep {
     0%, 46% {
-        left: -150%;
+        transform: translateX(-250%) skewX(-25deg);
     }
     /* Lightning strike 1: sweep very fast */
     47.5% {
-        left: 150%;
+        transform: translateX(350%) skewX(-25deg);
     }
     48.5%, 49.5% {
-        left: -150%;
+        transform: translateX(-250%) skewX(-25deg);
     }
     /* Lightning strike 2: sweep again */
     51% {
-        left: 150%;
+        transform: translateX(350%) skewX(-25deg);
     }
     52%, 100% {
-        left: -150%;
+        transform: translateX(-250%) skewX(-25deg);
     }
 }
 
@@ -13252,4 +13252,13 @@ button, .btn, .nav-link, .mobile-sticky-btn, .footer-col-title, .footer-brand-ti
         font-size: clamp(1.65rem, 5.2vw, 2.25rem) !important;
         line-height: 1.25 !important;
     }
+}
+
+.home-hero-pill i,
+.home-hero-btns .btn i,
+.nav-cta .btn i {
+    display: inline-block;
+    width: 1.05em;
+    text-align: center;
+    flex-shrink: 0;
 }
