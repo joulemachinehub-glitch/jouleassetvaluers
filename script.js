@@ -96,46 +96,46 @@ document.addEventListener('DOMContentLoaded', () => {
     // Mobile Menu Toggle Event Listener (Phones & Tablets)
     const mobileMenuToggle = document.getElementById('mobileMenuToggle');
     const navMenu = document.querySelector('.nav-menu');
+    function setMobileMenuState(isOpen) {
+        if (!mobileMenuToggle || !navMenu) return;
+        navMenu.classList.toggle('open', isOpen);
+        mobileMenuToggle.classList.toggle('is-open', isOpen);
+        mobileMenuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        const icon = mobileMenuToggle.querySelector('i');
+        if (icon) {
+            icon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+        }
+    }
     if (mobileMenuToggle && navMenu) {
         mobileMenuToggle.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
-            navMenu.classList.toggle('open');
-            const icon = mobileMenuToggle.querySelector('i');
-            if (icon) {
-                if (navMenu.classList.contains('open')) {
-                    icon.className = 'fa-solid fa-xmark';
-                } else {
-                    icon.className = 'fa-solid fa-bars';
-                }
-            }
+            setMobileMenuState(!navMenu.classList.contains('open'));
         });
 
         // Close menu when clicking any nav link inside mobile menu
         const navLinks = navMenu.querySelectorAll('a');
         navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('open');
-                const icon = mobileMenuToggle.querySelector('i');
-                if (icon) icon.className = 'fa-solid fa-bars';
-            });
+            link.addEventListener('click', () => setMobileMenuState(false));
         });
 
-        // Close menu when clicking outside
+        // Close menu when clicking outside or pressing Escape
         document.addEventListener('click', (e) => {
-            if (!mobileMenuToggle.contains(e.target) && !navMenu.contains(e.target)) {
-                navMenu.classList.remove('open');
-                const icon = mobileMenuToggle.querySelector('i');
-                if (icon) icon.className = 'fa-solid fa-bars';
+            if (navMenu.classList.contains('open') && !mobileMenuToggle.contains(e.target) && !navMenu.contains(e.target)) {
+                setMobileMenuState(false);
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+                setMobileMenuState(false);
+                mobileMenuToggle.focus();
             }
         });
 
         // Close mobile menu on resize to desktop (e.g. tablet orientation change)
         window.addEventListener('resize', () => {
             if (window.innerWidth > 991 && navMenu.classList.contains('open')) {
-                navMenu.classList.remove('open');
-                const icon = mobileMenuToggle.querySelector('i');
-                if (icon) icon.className = 'fa-solid fa-bars';
+                setMobileMenuState(false);
             }
         }, { passive: true });
     }

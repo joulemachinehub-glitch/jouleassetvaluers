@@ -12293,61 +12293,111 @@ html, body {
     gap: 14px;
 }
 
+html body .home-hero-btns a.btn.btn-hero-wa,
+html body a.btn.btn-hero-wa,
 .btn-hero-wa {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    padding: 14px 24px;
-    border-radius: var(--radius-md);
-    background: rgba(18, 140, 126, 0.28);
-    border: 1.5px solid #25D366;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    min-height: 48px !important;
+    padding: 13px 24px !important;
+    border-radius: var(--radius-md) !important;
+    background: rgba(12, 92, 74, 0.72) !important;
+    background-color: rgba(12, 92, 74, 0.72) !important;
+    border: 1.5px solid #25D366 !important;
     color: #ffffff !important;
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 0.98rem;
-    text-decoration: none;
+    font-family: var(--font-heading) !important;
+    font-weight: 700 !important;
+    font-size: 0.98rem !important;
+    text-decoration: none !important;
     backdrop-filter: blur(6px);
-    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease !important;
 }
 
+html body a.btn.btn-hero-wa *,
+html body a.btn.btn-hero-wa i,
+html body a.btn.btn-hero-wa span,
 .btn-hero-wa i {
-    color: #25D366 !important;
-    font-size: 1.15rem;
-}
-
-.btn-hero-wa:hover {
-    background: rgba(18, 140, 126, 0.55);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(37, 211, 102, 0.28);
-}
-
-.btn-hero-call {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    padding: 14px 24px;
-    border-radius: var(--radius-md);
-    background: rgba(15, 23, 42, 0.65);
-    border: 1.5px solid rgba(250, 204, 21, 0.65);
+    background: transparent !important;
+    background-color: transparent !important;
     color: #ffffff !important;
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 0.98rem;
-    text-decoration: none;
-    backdrop-filter: blur(6px);
-    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
+html body a.btn.btn-hero-wa i,
+html body a.btn.btn-hero-wa svg {
+    color: #4ade80 !important;
+    font-size: 1.15rem !important;
+}
+
+html body .home-hero-btns a.btn.btn-hero-wa:hover,
+html body a.btn.btn-hero-wa:hover,
+.btn-hero-wa:hover {
+    background: rgba(18, 128, 102, 0.92) !important;
+    background-color: rgba(18, 128, 102, 0.92) !important;
+    border-color: #4ade80 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 22px rgba(37, 211, 102, 0.3) !important;
+}
+
+html body a.btn.btn-hero-wa:hover *,
+html body a.btn.btn-hero-wa:hover span {
+    color: #ffffff !important;
+}
+
+html body .home-hero-btns a.btn.btn-hero-call,
+html body a.btn.btn-hero-call,
+.btn-hero-call {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    min-height: 48px !important;
+    padding: 13px 24px !important;
+    border-radius: var(--radius-md) !important;
+    background: rgba(15, 23, 42, 0.82) !important;
+    background-color: rgba(15, 23, 42, 0.82) !important;
+    border: 1.5px solid rgba(250, 204, 21, 0.72) !important;
+    color: #ffffff !important;
+    font-family: var(--font-heading) !important;
+    font-weight: 700 !important;
+    font-size: 0.98rem !important;
+    text-decoration: none !important;
+    backdrop-filter: blur(6px);
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease !important;
+}
+
+html body a.btn.btn-hero-call *,
+html body a.btn.btn-hero-call span,
+.btn-hero-call span {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #ffffff !important;
+}
+
+html body a.btn.btn-hero-call i,
+html body a.btn.btn-hero-call svg,
 .btn-hero-call i {
+    background: transparent !important;
+    background-color: transparent !important;
     color: #facc15 !important;
 }
 
+html body .home-hero-btns a.btn.btn-hero-call:hover,
+html body a.btn.btn-hero-call:hover,
 .btn-hero-call:hover {
-    background: rgba(250, 204, 21, 0.16);
-    border-color: #facc15;
-    transform: translateY(-2px);
+    background: rgba(250, 204, 21, 0.16) !important;
+    background-color: rgba(250, 204, 21, 0.16) !important;
+    border-color: #facc15 !important;
+    color: #facc15 !important;
+    transform: translateY(-2px) !important;
+}
+
+html body a.btn.btn-hero-call:hover *,
+html body a.btn.btn-hero-call:hover i,
+html body a.btn.btn-hero-call:hover span {
+    color: #facc15 !important;
 }
 
 /* Standardized Dark Enquiry Card (Homepage, City Hubs, Blog Articles) */
@@ -12538,23 +12588,157 @@ html, body {
     object-fit: cover;
 }
 
-/* Desktop WhatsApp Floating Pill Label vs Mobile Sticky Bottom Bar */
-@media (min-width: 769px) {
-    a.float-action-btn.float-whatsapp {
-        width: auto !important;
-        min-width: 140px !important;
-        height: 48px !important;
-        padding: 0 18px !important;
-        border-radius: 999px !important;
-        gap: 8px !important;
-        font-size: 1.35rem !important;
+/* Header Phone SVG & Right Floating SVGs */
+.nav-phone-link svg {
+    color: #facc15;
+    flex-shrink: 0;
+    display: block;
+}
+
+html body a.float-action-btn.float-call svg,
+html body a.float-action-btn.float-call svg *,
+html body button.float-action-btn.float-scroll-up svg,
+html body button.float-action-btn.float-scroll-up svg *,
+html body button.float-action-btn.float-scroll-down svg,
+html body button.float-action-btn.float-scroll-down svg * {
+    background: transparent !important;
+    background-color: transparent !important;
+    display: block !important;
+}
+
+html body button.float-action-btn.float-scroll-up svg,
+html body button.float-action-btn.float-scroll-down svg {
+    fill: none !important;
+    stroke: currentColor !important;
+}
+
+/* Mobile Header Hamburger Button & Narrow Phone Sizing */
+@media (max-width: 991px) {
+    html body button#mobileMenuToggle.mobile-menu-toggle {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+        padding: 0 !important;
+        border-radius: 10px !important;
+        background: rgba(13, 30, 54, 0.94) !important;
+        background-color: rgba(13, 30, 54, 0.94) !important;
+        border: 1.5px solid rgba(250, 204, 21, 0.6) !important;
+        color: #facc15 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        transition: background-color 0.2s ease, border-color 0.2s ease !important;
     }
-    .float-whatsapp-label {
-        font-size: 0.94rem;
-        font-weight: 700;
-        color: #ffffff;
-        line-height: 1;
-        white-space: nowrap;
+    html body button#mobileMenuToggle.mobile-menu-toggle:hover,
+    html body button#mobileMenuToggle.mobile-menu-toggle[aria-expanded="true"] {
+        background: rgba(250, 204, 21, 0.16) !important;
+        border-color: #facc15 !important;
+        color: #facc15 !important;
+    }
+    html body button#mobileMenuToggle.mobile-menu-toggle svg {
+        color: #facc15 !important;
+        stroke: currentColor !important;
+        display: block;
+    }
+    html body button#mobileMenuToggle.mobile-menu-toggle .icon-close {
+        display: none;
+    }
+    html body button#mobileMenuToggle.mobile-menu-toggle[aria-expanded="true"] .icon-bars,
+    html body button#mobileMenuToggle.mobile-menu-toggle.is-open .icon-bars {
+        display: none;
+    }
+    html body button#mobileMenuToggle.mobile-menu-toggle[aria-expanded="true"] .icon-close,
+    html body button#mobileMenuToggle.mobile-menu-toggle.is-open .icon-close {
+        display: block;
+    }
+}
+
+@media (max-width: 420px) {
+    .navbar .container {
+        height: 76px !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+    .logo img {
+        height: 54px !important;
+        max-height: 58px !important;
+    }
+}
+
+/* Executive Left Floating WhatsApp Pill Redesign vs Mobile Sticky Bottom Bar */
+@media (min-width: 769px) {
+    html body a.float-action-btn.float-whatsapp[href*="wa.me"],
+    html body a.float-action-btn.float-whatsapp {
+        left: 20px !important;
+        bottom: 22px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        height: 48px !important;
+        padding: 5px 17px 5px 5px !important;
+        border-radius: 999px !important;
+        gap: 10px !important;
+        background: linear-gradient(135deg, #064234 0%, #091d36 100%) !important;
+        background-color: #064234 !important;
+        border: 1.5px solid rgba(37, 211, 102, 0.82) !important;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(250, 204, 21, 0.18) !important;
+        color: #ffffff !important;
+        font-size: 1rem !important;
+        text-decoration: none !important;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease !important;
+    }
+    html body a.float-action-btn.float-whatsapp:hover,
+    html body a.float-action-btn.float-whatsapp[href*="wa.me"]:hover {
+        background: linear-gradient(135deg, #0a5b46 0%, #0d2b49 100%) !important;
+        background-color: #0a5b46 !important;
+        border-color: #4ade80 !important;
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.56), 0 0 20px rgba(37, 211, 102, 0.36) !important;
+        transform: translateY(-3px) !important;
+        color: #ffffff !important;
+    }
+    html body a.float-action-btn.float-whatsapp .float-wa-badge {
+        width: 36px !important;
+        height: 36px !important;
+        border-radius: 50% !important;
+        background: linear-gradient(135deg, #25D366 0%, #159947 100%) !important;
+        background-color: #25D366 !important;
+        color: #ffffff !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-shrink: 0 !important;
+        box-shadow: 0 3px 10px rgba(37, 211, 102, 0.42) !important;
+        transition: transform 0.25s ease !important;
+    }
+    html body a.float-action-btn.float-whatsapp:hover .float-wa-badge {
+        transform: scale(1.06) !important;
+        background: linear-gradient(135deg, #2ee573 0%, #16a34a 100%) !important;
+        color: #ffffff !important;
+    }
+    html body a.float-action-btn.float-whatsapp .float-wa-badge svg,
+    html body a.float-action-btn.float-whatsapp .float-wa-badge svg * {
+        background: transparent !important;
+        background-color: transparent !important;
+        color: #ffffff !important;
+        fill: #ffffff !important;
+        display: block !important;
+        width: 20px !important;
+        height: 20px !important;
+    }
+    html body a.float-action-btn.float-whatsapp .float-whatsapp-label {
+        background: transparent !important;
+        background-color: transparent !important;
+        font-family: var(--font-heading), 'Space Grotesk', sans-serif !important;
+        font-size: 0.9rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.02em !important;
+        color: #ffffff !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+        margin: 0 !important;
+    }
+    html body a.float-action-btn.float-whatsapp:hover .float-whatsapp-label {
+        color: #ffffff !important;
     }
     .mobile-sticky-bar {
         display: none !important;
@@ -12572,61 +12756,141 @@ html, body {
         pointer-events: none !important;
     }
 
-    .mobile-sticky-bar {
+    html body .mobile-sticky-bar {
         display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 60px;
-        z-index: 99999;
-        background: #071A3D;
-        border-top: 2px solid #facc15;
-        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        position: fixed !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        height: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
+        padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+        z-index: 99999 !important;
+        background: #071A3D !important;
+        border-top: 2px solid #facc15 !important;
+        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45) !important;
     }
 
-    .mobile-sticky-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 7px;
-        text-decoration: none;
-        font-family: var(--font-heading);
-        font-size: 0.86rem;
-        font-weight: 700;
-        min-height: 48px;
-        padding: 0 6px;
-        white-space: nowrap;
+    html body .mobile-sticky-bar a.mobile-sticky-btn {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 7px !important;
+        text-decoration: none !important;
+        font-family: var(--font-heading), sans-serif !important;
+        font-size: 0.86rem !important;
+        font-weight: 700 !important;
+        min-height: 48px !important;
+        padding: 0 6px !important;
+        white-space: nowrap !important;
+        border: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        transform: none !important;
     }
 
-    .mobile-sticky-call {
-        background: #0f254a;
+    html body .mobile-sticky-bar a.mobile-sticky-call {
+        background: #0b2144 !important;
+        background-color: #0b2144 !important;
         color: #ffffff !important;
-        border-right: 1px solid rgba(255, 255, 255, 0.14);
+        border-right: 1px solid rgba(255, 255, 255, 0.16) !important;
     }
 
-    .mobile-sticky-call i {
-        color: #facc15;
-    }
-
-    .mobile-sticky-wa {
-        background: #128C7E;
+    html body .mobile-sticky-bar a.mobile-sticky-call span {
         color: #ffffff !important;
-        border-right: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .mobile-sticky-enquire {
-        background: #facc15;
+    html body .mobile-sticky-bar a.mobile-sticky-call i,
+    html body .mobile-sticky-bar a.mobile-sticky-call svg {
+        color: #facc15 !important;
+        fill: currentColor !important;
+        flex-shrink: 0 !important;
+    }
+
+    html body .mobile-sticky-bar a.mobile-sticky-wa[href*="wa.me"],
+    html body .mobile-sticky-bar a.mobile-sticky-wa {
+        background: linear-gradient(180deg, #0d6e58 0%, #095241 100%) !important;
+        background-color: #0d6e58 !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.16) !important;
+    }
+
+    html body .mobile-sticky-bar a.mobile-sticky-wa *,
+    html body .mobile-sticky-bar a.mobile-sticky-wa span {
+        background: transparent !important;
+        color: #ffffff !important;
+    }
+
+    html body .mobile-sticky-bar a.mobile-sticky-wa svg {
+        color: #4ade80 !important;
+        fill: currentColor !important;
+        flex-shrink: 0 !important;
+    }
+
+    html body .mobile-sticky-bar a.mobile-sticky-enquire {
+        background: #facc15 !important;
+        background-color: #facc15 !important;
         color: #071A3D !important;
     }
 
+    html body .mobile-sticky-bar a.mobile-sticky-enquire *,
+    html body .mobile-sticky-bar a.mobile-sticky-enquire span,
+    html body .mobile-sticky-bar a.mobile-sticky-enquire i,
+    html body .mobile-sticky-bar a.mobile-sticky-enquire svg {
+        color: #071A3D !important;
+        fill: currentColor !important;
+        font-weight: 800 !important;
+        flex-shrink: 0 !important;
+    }
+
     body {
-        padding-bottom: 62px !important;
+        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
     }
 
     footer,
     .footer-v2 {
-        padding-bottom: 92px !important;
+        padding-bottom: 98px !important;
+    }
+}
+
+/* Additional Cross-Device Mobile Layout Polish (360px - 640px) */
+@media (max-width: 640px) {
+    html body .industrial-areas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+    html body .industrial-areas-grid > div {
+        padding: 10px 8px !important;
+        font-size: 0.77rem !important;
+        line-height: 1.35 !important;
+        min-height: 52px !important;
+        flex-direction: row !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        text-align: left !important;
+        gap: 7px !important;
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+    }
+    html body .industrial-areas-grid > div i {
+        font-size: 0.85rem !important;
+        margin-bottom: 0 !important;
+        flex-shrink: 0 !important;
+    }
+    .comparison-table-wrapper,
+    .valuation-table-wrapper,
+    .table-responsive {
+        -webkit-overflow-scrolling: touch !important;
+        max-width: 100% !important;
+    }
+    .blog-main-content h1,
+    .hero-title,
+    .home-hero-title {
+        overflow-wrap: break-word;
+    }
+    main > .container > .reveal[style*="border-radius: 24px"] {
+        padding: 32px 18px !important;
     }
 }
