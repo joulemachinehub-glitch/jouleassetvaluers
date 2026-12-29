@@ -12728,7 +12728,7 @@ html body button.float-action-btn.float-scroll-down svg {
     html body a.float-action-btn.float-whatsapp .float-whatsapp-label {
         background: transparent !important;
         background-color: transparent !important;
-        font-family: var(--font-heading), 'Space Grotesk', sans-serif !important;
+        font-family: var(--font-heading) !important;
         font-size: 0.9rem !important;
         font-weight: 700 !important;
         letter-spacing: 0.02em !important;
@@ -13230,5 +13230,26 @@ html body .blog-inline-quote-form .captcha-input {
     }
     .error-404-actions .btn {
         width: 100% !important;
+    }
+}
+
+/* Uniform Site Typography Enforcement (Poppins headings/buttons + Inter body/controls) */
+body, p, li, td, th, label, input, select, textarea {
+    font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6,
+button, .btn, .nav-link, .mobile-sticky-btn, .footer-col-title, .footer-brand-title {
+    font-family: var(--font-heading);
+}
+
+@media (max-width: 767px) {
+    html body h1,
+    html body h1.section-title,
+    html body .hero-title,
+    html body .home-hero-title {
+        font-family: var(--font-heading) !important;
+        font-size: clamp(1.65rem, 5.2vw, 2.25rem) !important;
+        line-height: 1.25 !important;
     }
 }
