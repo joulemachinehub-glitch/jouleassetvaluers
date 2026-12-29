@@ -12894,3 +12894,275 @@ html body button.float-action-btn.float-scroll-down svg {
         padding: 32px 18px !important;
     }
 }
+
+/* ==========================================================================
+   FIX PACK 2: UNIVERSAL PICTURE CONTAINERS, HONEYPOT HIDING & FORM ALIGNMENT
+   Fixes half-empty about/hero image frames, hides website_url_hp honeypot on
+   all forms, removes #quote-form double-box nesting, and unifies form layout
+   across desktop, tablet, and mobile.
+   ========================================================================== */
+
+/* 1. Hide anti-bot honeypot input inside ALL forms (never only .footer-v2) */
+.footer-hp-field,
+form .footer-hp-field,
+input[name="website_url_hp"] {
+    position: fixed !important;
+    left: -9999px !important;
+    top: -9999px !important;
+    width: 0 !important;
+    height: 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+}
+
+/* 2. Make <picture> tags fill 100% of their responsive image frames cleanly */
+html body .about-intro-image-inner picture,
+html body .hero-image-inner picture,
+html body .facility-img-frame picture,
+html body .blog-image-box picture,
+html body .service-image-box picture,
+html body .gallery-item picture,
+html body .blog-large-image picture {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    flex: 1 1 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html body .blog-main-content > .blog-large-card .blog-large-image picture,
+html body .blog-single-layout > .blog-large-card .blog-large-image picture {
+    height: auto !important;
+}
+
+/* Fix About / Homepage split image container filling 100% width with 0 empty right gap */
+html body .about-intro-image-frame {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 16 / 10 !important;
+    padding: 3px !important;
+    border-radius: var(--radius-lg) !important;
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+html body .about-intro-image-inner {
+    width: 100% !important;
+    height: 100% !important;
+    padding: 9px !important;
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    box-sizing: border-box !important;
+}
+
+html body .about-intro-image-inner img,
+html body .about-intro-image-inner picture > img {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    display: block !important;
+    border-radius: var(--radius-md) !important;
+}
+
+@media (max-width: 991px) {
+    html body .about-intro-image-frame {
+        max-width: 560px !important;
+        margin: 0 auto !important;
+        aspect-ratio: 16 / 10 !important;
+        max-height: none !important;
+    }
+    html body .about-intro-image-inner img {
+        max-height: none !important;
+    }
+}
+
+/* 3. Fix #quote-form section/form double-box nesting & standardize all form alignment */
+html body section#quote-form.quote-section-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 64px 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html body form#quote-form.blog-inline-quote-form {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html body .contact-grid #quote-form.contact-form-panel {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+html body section > .container > #quote-form.contact-form-panel {
+    max-width: 720px !important;
+    margin: 0 auto !important;
+    padding: 34px 30px !important;
+}
+
+html body .contact-form-panel form {
+    justify-content: flex-start !important;
+    gap: 0 !important;
+}
+
+html body .quote-form .form-row,
+html body .contact-form-panel .form-row,
+html body .blog-inline-quote-form .form-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    margin-bottom: 16px !important;
+    align-items: start !important;
+    width: 100% !important;
+}
+
+html body .quote-form .form-group,
+html body .contact-form-panel .form-group,
+html body .blog-inline-quote-form .form-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+html body .quote-form > .form-group.form-group-full,
+html body .contact-form-panel > form > .form-group.form-group-full,
+html body .blog-inline-quote-form > .form-group.form-group-full {
+    margin-bottom: 16px !important;
+}
+
+html body .quote-form .form-label,
+html body .blog-inline-quote-form .form-label {
+    margin-bottom: 0 !important;
+    line-height: 1.35 !important;
+}
+
+html body .contact-form-panel .form-label {
+    margin-bottom: 0 !important;
+    line-height: 1.35 !important;
+}
+
+html body .quote-form .form-input,
+html body .contact-form-panel .form-input,
+html body .blog-inline-quote-form .form-input {
+    width: 100% !important;
+    min-height: 46px !important;
+    padding: 11px 14px !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+    color-scheme: dark !important;
+    font-size: 0.94rem !important;
+    line-height: 1.4 !important;
+    box-sizing: border-box !important;
+}
+
+html body .quote-form select.form-input,
+html body .contact-form-panel select.form-input,
+html body .blog-inline-quote-form select.form-input {
+    height: 46px !important;
+}
+
+html body .quote-form textarea.form-input,
+html body .contact-form-panel textarea.form-input,
+html body .blog-inline-quote-form textarea.form-input {
+    min-height: 96px !important;
+    height: auto !important;
+}
+
+html body .form-docs-note a[href*="wa.me"],
+html body p a[href*="wa.me"]:not(.btn):not(.float-action-btn):not(.mobile-sticky-btn),
+html body li a[href*="wa.me"]:not(.btn):not(.float-action-btn):not(.mobile-sticky-btn) {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    color: #4ade80 !important;
+    font-weight: 700 !important;
+    text-decoration: underline !important;
+    transform: none !important;
+    display: inline !important;
+}
+
+html body .form-docs-note a[href*="wa.me"]:hover,
+html body p a[href*="wa.me"]:not(.btn):not(.float-action-btn):not(.mobile-sticky-btn):hover,
+html body li a[href*="wa.me"]:not(.btn):not(.float-action-btn):not(.mobile-sticky-btn):hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #facc15 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+html body .captcha-refresh-btn svg {
+    color: currentColor !important;
+    background: transparent !important;
+    display: block !important;
+}
+
+html body .quote-form .captcha-input,
+html body .contact-form-panel .captcha-input,
+html body .blog-inline-quote-form .captcha-input {
+    width: 132px !important;
+    min-width: 124px !important;
+    padding: 10px 8px !important;
+    text-align: center !important;
+}
+
+@media (max-width: 768px) {
+    html body section#quote-form.quote-section-wrap {
+        padding: 42px 0 !important;
+    }
+    html body section > .container > #quote-form.contact-form-panel {
+        padding: 24px 16px !important;
+    }
+    html body .quote-form .form-row,
+    html body .contact-form-panel .form-row,
+    html body .blog-inline-quote-form .form-row {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+        margin-bottom: 14px !important;
+    }
+    html body .quote-form .form-input,
+    html body .contact-form-panel .form-input,
+    html body .blog-inline-quote-form .form-input {
+        font-size: 16px !important;
+    }
+    html body .quote-form .captcha-input,
+    html body .contact-form-panel .captcha-input,
+    html body .blog-inline-quote-form .captcha-input {
+        flex: 1 1 80px !important;
+        width: auto !important;
+        min-width: 75px !important;
+        max-width: 120px !important;
+    }
+}
