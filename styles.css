@@ -13166,3 +13166,69 @@ html body .blog-inline-quote-form .captcha-input {
         max-width: 120px !important;
     }
 }
+
+/* Custom 404 Page Responsive Styling */
+.page-404-main {
+    padding: 72px 20px 64px 20px;
+}
+
+.error-404-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.error-404-home-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    min-height: 48px !important;
+    padding: 13px 26px !important;
+    font-weight: 700 !important;
+    font-size: 0.98rem !important;
+    box-shadow: 0 6px 18px rgba(250, 204, 21, 0.35) !important;
+}
+
+.error-404-links {
+    display: flex;
+    gap: 10px 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.error-404-links a {
+    color: var(--color-accent) !important;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.error-404-links a:hover {
+    text-decoration: underline;
+    color: #ffffff !important;
+}
+
+.error-404-links span {
+    color: #64748b !important;
+}
+
+@media (max-width: 768px) {
+    .page-404-main {
+        padding: 32px 14px 40px 14px;
+    }
+    .error-card-404 {
+        padding: 28px 16px !important;
+        border-radius: 18px !important;
+    }
+    .error-404-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .error-404-actions .btn {
+        width: 100% !important;
+    }
+}
