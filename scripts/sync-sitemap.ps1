@@ -147,27 +147,14 @@ foreach ($f in $htmlFiles) {
         }
     }
     $latestJsonDate = if ($jsonDates.Count -gt 0) { ($jsonDates | Sort-Object -Descending | Select-Object -First 1) } else { $null }
+    $mtime = $f.LastWriteTime.ToString('yyyy-MM-dd')
+    $actualMtime = if ($mtime -le $today) { $mtime } else { $today }
     if ($touchSet -contains $name) {
         $lastmod = $today
-    } elseif ($ResetDatesFromJson) {
-        if ($latestJsonDate) {
-            $lastmod = $latestJsonDate
-        } elseif ($name -in @('about.html', 'contact.html', 'privacy-policy.html', 'terms.html', 'sitemap.html')) {
-            $lastmod = '2026-12-25'
-        } else {
-            $mtime = $f.LastWriteTime.ToString('yyyy-MM-dd')
-            $lastmod = if ($mtime -le $today) { $mtime } else { $today }
-        }
-    } elseif ($null -ne $prev -and -not [string]::IsNullOrWhiteSpace($prev.lastmod) -and $prev.lastmod -le $today) {
-        $lastmod = $prev.lastmod
-        if ($latestJsonDate -and $latestJsonDate -gt $lastmod) {
-            $lastmod = $latestJsonDate
-        }
-    } elseif ($latestJsonDate) {
+    } elseif ($ResetDatesFromJson -and $latestJsonDate) {
         $lastmod = $latestJsonDate
     } else {
-        $mtime = $f.LastWriteTime.ToString('yyyy-MM-dd')
-        $lastmod = if ($mtime -le $today) { $mtime } else { $today }
+        $lastmod = $actualMtime
     }
 
     $imgLoc = Get-SitemapImageLoc -Html $content -RootDir $Root -Base $baseUrl

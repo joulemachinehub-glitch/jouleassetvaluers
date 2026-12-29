@@ -12210,3 +12210,423 @@ form div[style*="grid-template-columns"] > div:hover,
 
 
 
+
+/* === FIX PACK 1: HEADER PHONE, HERO CTAS, FORMS & MOBILE STICKY BAR === */
+html, body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+#quote-form {
+    scroll-margin-top: 96px;
+}
+
+/* Desktop Header Phone Pill & Responsive Nav Sizing */
+.nav-phone-item {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.nav-phone-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #facc15 !important;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    text-decoration: none;
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(250, 204, 21, 0.42);
+    background: rgba(250, 204, 21, 0.08);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-phone-link i {
+    color: #facc15;
+    font-size: 0.85rem;
+}
+
+.nav-phone-link:hover {
+    background: rgba(250, 204, 21, 0.18);
+    border-color: #facc15;
+    transform: translateY(-1px);
+}
+
+@media (min-width: 992px) and (max-width: 1320px) {
+    .nav-menu {
+        gap: 16px !important;
+    }
+    .nav-phone-link {
+        font-size: 0.84rem;
+        padding: 7px 11px;
+    }
+    .nav-cta .btn,
+    .nav-cta .btn-accent {
+        padding: 10px 16px !important;
+        font-size: 0.86rem !important;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 991px) {
+    .nav-phone-item {
+        width: 100%;
+    }
+    .nav-phone-link {
+        width: 100%;
+        justify-content: center;
+        padding: 11px 16px;
+        margin-top: 6px;
+    }
+}
+
+/* Homepage Hero Standardized 3-Button CTA Group */
+.home-hero-btns {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+}
+
+.btn-hero-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px 24px;
+    border-radius: var(--radius-md);
+    background: rgba(18, 140, 126, 0.28);
+    border: 1.5px solid #25D366;
+    color: #ffffff !important;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.98rem;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-hero-wa i {
+    color: #25D366 !important;
+    font-size: 1.15rem;
+}
+
+.btn-hero-wa:hover {
+    background: rgba(18, 140, 126, 0.55);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(37, 211, 102, 0.28);
+}
+
+.btn-hero-call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px 24px;
+    border-radius: var(--radius-md);
+    background: rgba(15, 23, 42, 0.65);
+    border: 1.5px solid rgba(250, 204, 21, 0.65);
+    color: #ffffff !important;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.98rem;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-hero-call i {
+    color: #facc15 !important;
+}
+
+.btn-hero-call:hover {
+    background: rgba(250, 204, 21, 0.16);
+    border-color: #facc15;
+    transform: translateY(-2px);
+}
+
+/* Standardized Dark Enquiry Card (Homepage, City Hubs, Blog Articles) */
+.quote-section-wrap {
+    padding: 64px 0;
+    background: linear-gradient(180deg, rgba(10, 25, 47, 0.96) 0%, rgba(13, 30, 54, 0.98) 100%);
+    border-top: 1px solid rgba(250, 204, 21, 0.15);
+    border-bottom: 1px solid rgba(250, 204, 21, 0.15);
+}
+
+.quote-card-dark {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 34px 30px;
+    background: rgba(13, 30, 54, 0.88);
+    border: 1.5px solid rgba(250, 204, 21, 0.35);
+    border-radius: 14px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+}
+
+.quote-card-dark .form-title {
+    color: #facc15 !important;
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.quote-card-dark .form-subtitle {
+    color: #cbd5e1 !important;
+    text-align: center;
+    font-size: 0.96rem;
+    margin: 0 auto 24px;
+    max-width: 620px;
+    line-height: 1.55;
+}
+
+.quote-form.dark-theme-form .form-row,
+.blog-inline-quote-form .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.quote-form.dark-theme-form .form-group-full,
+.blog-inline-quote-form .form-group-full {
+    grid-column: 1 / -1;
+}
+
+.quote-form.dark-theme-form .form-label,
+.blog-inline-quote-form .form-label {
+    display: block;
+    color: #f1f5f9 !important;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    text-transform: none;
+    letter-spacing: 0.2px;
+}
+
+.quote-form.dark-theme-form .form-input,
+.quote-form.dark-theme-form select.form-input,
+.quote-form.dark-theme-form textarea.form-input,
+.blog-inline-quote-form .form-input,
+.blog-inline-quote-form select.form-input,
+.blog-inline-quote-form textarea.form-input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+    color-scheme: dark;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+}
+
+.contact-form-panel select.form-input,
+.contact-form-panel input[type="date"].form-input {
+    background-color: #ffffff;
+    color: #0f172a;
+}
+
+[data-theme="dark"] .contact-form-panel select.form-input,
+[data-theme="dark"] .contact-form-panel input[type="date"].form-input {
+    background-color: #0f172a;
+    color: #f8fafc;
+    color-scheme: dark;
+}
+
+.form-docs-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0 18px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    background: rgba(37, 211, 102, 0.1);
+    border: 1px solid rgba(37, 211, 102, 0.35);
+    color: #e2e8f0;
+}
+
+.contact-form-panel .form-docs-note {
+    background: rgba(18, 140, 126, 0.08);
+    color: var(--color-text-dark);
+}
+
+.form-docs-note i {
+    color: #25D366;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.form-docs-note a {
+    color: #25D366;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.form-consent-note {
+    margin: 0 0 14px;
+    font-size: 0.83rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+    text-align: left;
+}
+
+.contact-form-panel .form-consent-note {
+    color: var(--color-text-muted);
+}
+
+.form-consent-note a {
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.contact-form-panel .form-consent-note a {
+    color: var(--color-primary-light);
+}
+
+.quote-form.dark-theme-form button[type="submit"],
+.blog-inline-quote-form button[type="submit"] {
+    width: 100%;
+    padding: 14px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    background: #facc15 !important;
+    color: #071A3D !important;
+    border: 2px solid #facc15 !important;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.quote-form.dark-theme-form button[type="submit"]:hover,
+.blog-inline-quote-form button[type="submit"]:hover {
+    background: #0a192f !important;
+    color: #facc15 !important;
+}
+
+@media (max-width: 768px) {
+    .quote-card-dark {
+        padding: 22px 16px;
+    }
+    .quote-form.dark-theme-form .form-row,
+    .blog-inline-quote-form .form-row {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+    .quote-form.dark-theme-form .form-input,
+    .blog-inline-quote-form .form-input {
+        font-size: 16px !important;
+    }
+}
+
+/* Video Sizing Stability (Prevent CLS) */
+.hero-bg-video,
+.footer-bg-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Desktop WhatsApp Floating Pill Label vs Mobile Sticky Bottom Bar */
+@media (min-width: 769px) {
+    a.float-action-btn.float-whatsapp {
+        width: auto !important;
+        min-width: 140px !important;
+        height: 48px !important;
+        padding: 0 18px !important;
+        border-radius: 999px !important;
+        gap: 8px !important;
+        font-size: 1.35rem !important;
+    }
+    .float-whatsapp-label {
+        font-size: 0.94rem;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1;
+        white-space: nowrap;
+    }
+    .mobile-sticky-bar {
+        display: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    a.float-action-btn.float-whatsapp,
+    a.float-action-btn.float-call,
+    button.float-action-btn.float-scroll-up,
+    button.float-action-btn.float-scroll-down,
+    .float-action-btn {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+
+    .mobile-sticky-bar {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 60px;
+        z-index: 99999;
+        background: #071A3D;
+        border-top: 2px solid #facc15;
+        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .mobile-sticky-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        text-decoration: none;
+        font-family: var(--font-heading);
+        font-size: 0.86rem;
+        font-weight: 700;
+        min-height: 48px;
+        padding: 0 6px;
+        white-space: nowrap;
+    }
+
+    .mobile-sticky-call {
+        background: #0f254a;
+        color: #ffffff !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .mobile-sticky-call i {
+        color: #facc15;
+    }
+
+    .mobile-sticky-wa {
+        background: #128C7E;
+        color: #ffffff !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .mobile-sticky-enquire {
+        background: #facc15;
+        color: #071A3D !important;
+    }
+
+    body {
+        padding-bottom: 62px !important;
+    }
+
+    footer,
+    .footer-v2 {
+        padding-bottom: 92px !important;
+    }
+}

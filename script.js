@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    Joule Asset Valuers - Chartered Engineer Website JavaScript File
    ========================================================================== */
 
@@ -482,10 +482,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 const existingMsg = form.querySelector('.form-response-msg');
                 if (existingMsg) existingMsg.remove();
 
+                const hpInput = form.querySelector('input[name="website_url_hp"]');
+                if (hpInput && hpInput.value.trim() !== '') {
+                    return;
+                }
                 const nameInput = form.querySelector('#name') || form.querySelector('input[name="name"]');
                 const emailInput = form.querySelector('#email') || form.querySelector('input[name="email"]');
                 const phoneInput = form.querySelector('#phone') || form.querySelector('input[name="phone"]');
+                const companyInput = form.querySelector('input[name="company"]');
                 const locationInput = form.querySelector('#address') || form.querySelector('#location') || form.querySelector('input[name="location"]');
+                const neededByInput = form.querySelector('input[name="needed_by"]');
                 const serviceInput = form.querySelector('#service') || form.querySelector('select[name="service"]') || form.querySelector('input[name="service"]');
                 const messageInput = form.querySelector('#message') || form.querySelector('textarea[name="message"]');
                 const captchaAnswerInput = form.querySelector('input[name="captcha_answer"]') || form.querySelector('.captcha-input');
@@ -638,7 +644,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     nameInput ? nameInput.value : '',
                     emailInput ? emailInput.value : '',
                     phoneInput ? phoneInput.value : '',
+                    companyInput ? companyInput.value : '',
                     locationInput ? locationInput.value : '',
+                    neededByInput ? neededByInput.value : '',
                     serviceInput ? serviceInput.value : '',
                     messageInput ? messageInput.value : ''
                 ].join(' ').toLowerCase();
@@ -658,6 +666,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     return; // Block submission completely
                 }
 
+                // Combine optional Company & Needed-by Date safely into message so submit_form.php receives all fields without backend changes
+                let composedMessage = messageInput.value.trim();
+                const companyVal = companyInput ? companyInput.value.trim() : '';
+                const neededByVal = neededByInput ? neededByInput.value.trim() : '';
+                const extraParts = [];
+                if (companyVal) extraParts.push('Company: ' + companyVal);
+                if (neededByVal) extraParts.push('Needed-by Date: ' + neededByVal);
+                if (extraParts.length > 0) {
+                    composedMessage += '\n\n[' + extraParts.join(' | ') + ']';
+                }
+
                 // Prepare Payload
                 const payload = {
                     name: nameInput.value.trim(),
@@ -665,7 +684,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     phone: phoneInput.value.trim(),
                     location: locationInput ? locationInput.value.trim() : '',
                     service: serviceInput ? serviceInput.value.trim() : (document.title || 'General Consultation'),
-                    message: messageInput.value.trim(),
+                    message: composedMessage,
                     captcha_answer: userSum,
                     captcha_hash: captchaHashInput ? captchaHashInput.value : '',
                     page_source: window.location.pathname + window.location.search

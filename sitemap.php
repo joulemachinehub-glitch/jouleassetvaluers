@@ -159,17 +159,8 @@ foreach ($htmlFiles as $filePath) {
         }
     }
 
-    if ($prev !== null && $prev['lastmod'] !== '' && $prev['lastmod'] <= $today) {
-        $lastmod = $prev['lastmod'];
-        if ($latestJsonDate !== '' && $latestJsonDate > $lastmod) {
-            $lastmod = $latestJsonDate;
-        }
-    } elseif ($latestJsonDate !== '') {
-        $lastmod = $latestJsonDate;
-    } else {
-        $mtime = gmdate('Y-m-d', $fileMtime);
-        $lastmod = ($mtime <= $today) ? $mtime : $today;
-    }
+    $mtime = gmdate('Y-m-d', $fileMtime);
+    $lastmod = ($mtime <= $today) ? $mtime : $today;
 
     $imageLoc = extractSitemapImageLoc($headChunk, $rootDir, $baseUrl);
 
